@@ -1,7 +1,7 @@
 #pragma once
 #include "geom/point.hpp"
 // snippet: arg_cmp
-template <typename T> bool arg_cmp(const Point<T>& a, const Point<T>& b) {
+template<typename T> bool arg_cmp(const Point<T>& a, const Point<T>& b) {
   auto ort = [](const auto& p) {
     if (p.x == 0 && p.y == 0) return 0;
     if (p.y > 0 || (p.y == 0 && p.x > 0)) return 1;

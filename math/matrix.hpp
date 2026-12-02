@@ -1,6 +1,6 @@
 #pragma once
 // snippet: matrix
-template <typename T> struct Matrix {
+template<typename T> struct Matrix {
   ll h, w;
   vector<T> A;
 

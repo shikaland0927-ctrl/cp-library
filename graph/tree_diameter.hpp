@@ -1,6 +1,6 @@
 #pragma once
 // snippet: tree_diameter
-template <typename T = ll> struct TreeDiameter {
+template<typename T = ll> struct TreeDiameter {
   vector<vector<pair<ll, T>>> g;
   ll n, ep1, ep2;
   T dia;

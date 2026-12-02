@@ -1,6 +1,6 @@
 #pragma once
 // snippet: interval_map
-template <typename T = ll, typename V = ll> struct IntervalMap {
+template<typename T = ll, typename V = ll> struct IntervalMap {
   struct Node {
     T l;
     mutable T r;

@@ -1,7 +1,7 @@
 #pragma once
 // snippet: binom
 using mint = modint998244353; // @nopaste (for checking this file alone; define mint yourself)
-template <typename T = mint>
+template<typename T = mint>
 T binom(ll n, ll k) {
   if (k < 0 || n < k) return 0;
   if (k > n - k) k = n - k;

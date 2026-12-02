@@ -1,6 +1,6 @@
 #pragma once
 // snippet: lis
-template <typename T = ll> struct LIS {
+template<typename T = ll> struct LIS {
   ll n;
   vector<T> v;
   mutable vector<T> dp;

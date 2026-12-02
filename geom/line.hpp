@@ -3,7 +3,7 @@
 // snippet: line
 const ld eps = 1e-9;
 
-template <typename T = ld> struct Line {
+template<typename T = ld> struct Line {
   Point<T> fm, to;
   tuple<T, T, T> coef;
 

@@ -1,12 +1,12 @@
 #pragma once
 // snippet: trie
-template <ll char_size = 26, char margin = 'a'> struct TrieNode {
+template<ll char_size = 26, char margin = 'a'> struct TrieNode {
   vector<ll> nxt;
   ll exist, pass;
   TrieNode() : nxt(char_size, -1), exist(0), pass(0) {}
 };
 
-template <ll char_size = 26, char margin = 'a'> struct Trie {
+template<ll char_size = 26, char margin = 'a'> struct Trie {
   vector<TrieNode<char_size, margin>> nodes;
   Trie(ll reserve_size = 0) {
     if (reserve_size > 0) nodes.reserve(reserve_size + 1);

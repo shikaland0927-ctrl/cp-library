@@ -24,7 +24,7 @@ struct Mo {
     });
   }
 
-  template <typename Add, typename Del, typename Rem>
+  template<typename Add, typename Del, typename Rem>
   void run(Add add, Del del, Rem rem) {
     ll l = 0, r = 0;
     for (ll i : ord) {

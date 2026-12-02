@@ -1,6 +1,6 @@
 #pragma once
 // snippet: subset_fzt
-template <typename T = ll> void subset_fzt(vector<T>& v) {
+template<typename T = ll> void subset_fzt(vector<T>& v) {
   ll m = ssize(v);
   assert(m > 0 && (m & (m - 1)) == 0);
   for (ll bit = 1; bit < m; bit <<= 1)

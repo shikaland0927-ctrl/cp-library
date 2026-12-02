@@ -1,6 +1,6 @@
 #pragma once
 // snippet: point
-template <typename T = ld> struct Point {
+template<typename T = ld> struct Point {
   T x, y;
   ll id;
 

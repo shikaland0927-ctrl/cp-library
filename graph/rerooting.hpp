@@ -1,11 +1,11 @@
 #pragma once
 // snippet: rerooting
-template <typename E,
-          typename V,
-          E (*merge)(E, E),
-          E (*e)(),
-          E (*put_edge)(V, ll),
-          V (*put_vertex)(E, ll)>
+template<typename E,
+         typename V,
+         E (*merge)(E, E),
+         E (*e)(),
+         E (*put_edge)(V, ll),
+         V (*put_vertex)(E, ll)>
 struct Rerooting {
   struct Edge {
     ll to, id, rev_id;

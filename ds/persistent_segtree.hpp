@@ -1,6 +1,6 @@
 #pragma once
 // snippet: persistent_segtree
-template <typename S, S (*op)(S, S), S (*e)()> struct PersistentSegtree {
+template<typename S, S (*op)(S, S), S (*e)()> struct PersistentSegtree {
 private:
   struct Node {
     ll lc, rc;

@@ -1,6 +1,6 @@
 #pragma once
 // snippet: lca
-template <typename S, S (*op)(S, S), S (*e)()> struct LCA {
+template<typename S, S (*op)(S, S), S (*e)()> struct LCA {
   ll n, log_size;
   vector<vector<pair<ll, S>>> g;
   vector<vector<ll>> parent;

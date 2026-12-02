@@ -1,6 +1,6 @@
 #pragma once
 // snippet: doubling
-template <typename S, S (*op)(S, S), S (*e)()> struct Doubling {
+template<typename S, S (*op)(S, S), S (*e)()> struct Doubling {
   ll n, log_size, max_k;
   vector<vector<ll>> nxt;
   vector<vector<S>> dat;

@@ -1,13 +1,13 @@
 #pragma once
 // snippet: aho
-template <ll char_size = 26, char margin = 'a'> struct AhoNode {
+template<ll char_size = 26, char margin = 'a'> struct AhoNode {
   vector<ll> nxt;
   ll exist, fail;
   vector<ll> exist_ids;
   AhoNode() : nxt(char_size, -1), exist(0), fail(-1) {}
 };
 
-template <ll char_size = 26, char margin = 'a'> struct AhoCorasick {
+template<ll char_size = 26, char margin = 'a'> struct AhoCorasick {
   vector<AhoNode<char_size, margin>> nodes;
   ll pattern_count;
   vector<ll> bfs_order;

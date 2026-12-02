@@ -1,10 +1,10 @@
 #pragma once
 // snippet: semiring_matrix
-template <typename T,
-          auto op_add,
-          auto op_mul,
-          auto e_add, 
-          auto e_mul>
+template<typename T,
+         auto op_add,
+         auto op_mul,
+         auto e_add, 
+         auto e_mul>
 struct SemiringMatrix {
   ll h, w;
   vector<T> A;
