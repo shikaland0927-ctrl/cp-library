@@ -16,11 +16,11 @@ struct SemiringMatrix {
     h = init.size();
     w = (h > 0) ? init.begin()->size() : 0;
     A.reserve(h * w);
-    for (const auto& row : init) A.insert(A.end(), row.begin(), row.end());
+    for (const auto &row : init) A.insert(A.end(), row.begin(), row.end());
   }
 
-  inline T* operator[](ll i) { return A.data() + i * w; }
-  inline const T* operator[](ll i) const { return A.data() + i * w; }
+  inline T *operator[](ll i) { return A.data() + i * w; }
+  inline const T *operator[](ll i) const { return A.data() + i * w; }
 
   static SemiringMatrix I(ll n) {
     SemiringMatrix mat(n);
@@ -28,14 +28,14 @@ struct SemiringMatrix {
     return mat;
   }
 
-  SemiringMatrix& operator+=(const SemiringMatrix& B) {
+  SemiringMatrix &operator+=(const SemiringMatrix &B) {
     assert(h == B.h && w == B.w);
     ll sz = A.size();
     rep (i, sz) A[i] = op_add(A[i], B.A[i]);
     return *this;
   }
 
-  SemiringMatrix& operator*=(const SemiringMatrix& B) {
+  SemiringMatrix &operator*=(const SemiringMatrix &B) {
     ll n = h, m = B.w, p = w;
     assert(p == B.h);
     vector<T> C(n * m, e_add());
@@ -49,8 +49,8 @@ struct SemiringMatrix {
     return *this;
   }
 
-  SemiringMatrix operator+(const SemiringMatrix& B) const { return (SemiringMatrix(*this) += B); }
-  SemiringMatrix operator*(const SemiringMatrix& B) const { return (SemiringMatrix(*this) *= B); }
+  SemiringMatrix operator+(const SemiringMatrix &B) const { return (SemiringMatrix(*this) += B); }
+  SemiringMatrix operator*(const SemiringMatrix &B) const { return (SemiringMatrix(*this) *= B); }
 
   SemiringMatrix pow(ll k) const {
     assert(h == w);

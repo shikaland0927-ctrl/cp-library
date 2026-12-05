@@ -33,13 +33,12 @@ template<typename S, S (*op)(S, S), S (*e)()> struct LCA {
     }
   }
 
-  void dfs(ll u, ll p, ll d) {
-    parent[0][u] = p;
-    depth[u] = d;
-    for (auto& [v, cost] : g[u]) {
-      if (v == p) continue;
-      dat[0][v] = cost;
-      dfs(v, u, d + 1);
+  void dfs(ll v, ll p, ll d) {
+    parent[0][v] = p;
+    depth[v] = d;
+    for (auto &[u, cost] : g[v]) if (u != p) {
+      dat[0][u] = cost;
+      dfs(u, v, d + 1);
     }
   }
 

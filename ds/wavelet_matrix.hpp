@@ -4,7 +4,7 @@ struct WaveletMatrix {
   struct BitRank {
     vector<int> pref;
     BitRank() {}
-    BitRank(const vector<ll>& v) {
+    BitRank(const vector<ll> &v) {
       pref.resize(v.size() + 1);
       rep (i, v.size()) pref[i + 1] = pref[i] + v[i];
     }

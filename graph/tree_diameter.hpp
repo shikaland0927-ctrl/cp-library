@@ -28,12 +28,12 @@ template<typename T = ll> struct TreeDiameter {
     q.em(s);
     pair<T, ll> res = {0, s};
     while (q.size()) {
-      ll u = q.front(); q.pop();
-      if (dist[u] > res.fi) res = {dist[u], u};
-      for (auto [v, cost] : g[u]) if (v != parent[u]) {
-        dist[v] = dist[u] + cost;
-        parent[v] = u;
-        q.em(v);
+      ll v = q.front(); q.pop();
+      if (dist[v] > res.fi) res = {dist[v], v};
+      for (auto [u, cost] : g[v]) if (u != parent[v]) {
+        dist[u] = dist[v] + cost;
+        parent[u] = v;
+        q.em(u);
       }
     }
     return res;
@@ -59,10 +59,10 @@ template<typename T = ll> struct TreeDiameter {
     q.em(s);
     dist[s] = 0;
     while (q.size()) {
-      ll u = q.front(); q.pop();
-      for (auto [v, cost] : g[u]) if (dist[v] == -1) {
-        dist[v] = dist[u] + cost;
-        q.em(v);
+      ll v = q.front(); q.pop();
+      for (auto [u, cost] : g[v]) if (dist[u] == -1) {
+        dist[u] = dist[v] + cost;
+        q.em(u);
       }
     }
     return dist;

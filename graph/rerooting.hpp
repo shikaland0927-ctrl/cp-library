@@ -33,7 +33,7 @@ struct Rerooting {
     es.resize(n * 2 - 2);
     vector<ll> pos = start;
     rep (v, n) {
-      for (auto& edge : g[v]) {
+      for (auto &edge : g[v]) {
         es[pos[v]++] = edge;
       }
     }

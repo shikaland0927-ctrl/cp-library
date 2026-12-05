@@ -20,30 +20,30 @@ struct Frac {
     return a;
   }
 
-  Frac operator+(const Frac& f) const {
+  Frac operator+(const Frac &f) const {
     return Frac((__int128_t)num * f.den + (__int128_t)f.num * den, (__int128_t)den * f.den);
   }
-  Frac operator-(const Frac& f) const {
+  Frac operator-(const Frac &f) const {
     return Frac((__int128_t)num * f.den - (__int128_t)f.num * den, (__int128_t)den * f.den);
   }
-  Frac operator*(const Frac& f) const {
+  Frac operator*(const Frac &f) const {
     return Frac((__int128_t)num * f.num, (__int128_t)den * f.den);
   }
-  Frac operator/(const Frac& f) const {
+  Frac operator/(const Frac &f) const {
     return Frac((__int128_t)num * f.den, (__int128_t)den * f.num);
   }
 
-  Frac& operator+=(const Frac& f) { return *this = *this + f; }
-  Frac& operator-=(const Frac& f) { return *this = *this - f; }
-  Frac& operator*=(const Frac& f) { return *this = *this * f; }
-  Frac& operator/=(const Frac& f) { return *this = *this / f; }
+  Frac &operator+=(const Frac &f) { return *this = *this + f; }
+  Frac &operator-=(const Frac &f) { return *this = *this - f; }
+  Frac &operator*=(const Frac &f) { return *this = *this * f; }
+  Frac &operator/=(const Frac &f) { return *this = *this / f; }
 
-  auto operator<=>(const Frac& f) const {
+  auto operator<=>(const Frac &f) const {
     return (__int128_t)num * f.den <=> (__int128_t)f.num * den;
   }
-  bool operator==(const Frac& f) const = default;
+  bool operator==(const Frac &f) const = default;
 
-  // friend ostream& operator<<(ostream& os, const Frac& f) {
+  // friend ostream &operator<<(ostream &os, const Frac &f) {
   //   if (f.den == 0) {
   //     if (f.num > 0) return os << "INF";
   //     if (f.num < 0) return os << "-INF";

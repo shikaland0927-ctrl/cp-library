@@ -9,14 +9,14 @@ template<typename T = ll> struct LIS {
   mutable bool built = false;
 
   LIS(ll n, bool strictly = true) : n(n), v(n), strictly(strictly) {}
-  LIS(const vector<T>& v, bool strictly = true) : n(v.size()), v(v), strictly(strictly) {}
+  LIS(const vector<T> &v, bool strictly = true) : n(v.size()), v(v), strictly(strictly) {}
 
-  T& operator[](ll i) {
+  T &operator[](ll i) {
     built = false;
     return v[i];
   }
   
-  const T& operator[](ll i) const { return v[i]; }
+  const T &operator[](ll i) const { return v[i]; }
 
   void build() const {
     if (built) return;
@@ -71,7 +71,7 @@ template<typename T = ll> struct LIS {
 /*
     -- Constructor --
     LIS<T = ll> lis(ll n, bool strictly = true)
-    LIS<T = ll> lis(const vector<T>& v, bool strictly = true)
+    LIS<T = ll> lis(const vector<T> &v, bool strictly = true)
     
     v: Target array
     n: Size of the target array (elements can be modified via lis[i] = x)

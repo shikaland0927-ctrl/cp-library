@@ -12,7 +12,7 @@ template<typename T> concept tuple_like = requires { tuple_size<remove_cvref_t<T
 template<typename T> concept string_like = convertible_to<const T&, string_view>;
 template<typename T> concept output_range = ranges::input_range<const T&> && (!string_like<T>);
 template<typename> inline constexpr bool always_false = false;
-template<typename T> void output(ostream& os, const T& value) {
+template<typename T> void output(ostream &os, const T &value) {
   using U = remove_cvref_t<T>;
   if constexpr (string_like<T>) {
     os << '"' << value << '"';
@@ -21,7 +21,7 @@ template<typename T> void output(ostream& os, const T& value) {
   } else if constexpr (output_range<T>) {
     os << '[';
     bool first = true;
-    for (const auto& x : value) {
+    for (const auto &x : value) {
       if (!exchange(first, false)) os << ", ";
       output(os, x);
     }
@@ -29,7 +29,7 @@ template<typename T> void output(ostream& os, const T& value) {
   } else if constexpr (tuple_like<T>) {
     os << '(';
     bool first = true;
-    apply([&](const auto&... x) { ((os << (exchange(first, false) ? "" : ", "), output(os, x)), ...); }, value);
+    apply([&](const auto &...x) { ((os << (exchange(first, false) ? "" : ", "), output(os, x)), ...); }, value);
     os << ')';
   } else if constexpr (floating_point<U>) {
     const auto precision = os.precision();
@@ -43,7 +43,7 @@ template<typename T> void output(ostream& os, const T& value) {
     static_assert(always_false<T>, "SHOW: unsupported type");
   }
 }
-template<typename... T> void show(string_view names, const T&... value) {
+template<typename... T> void show(string_view names, const T &...value) {
   cerr << '[' << names << "] = [";
   [[maybe_unused]] bool first = true;
   ((cerr << (exchange(first, false) ? "" : ", "), output(cerr, value)), ...);

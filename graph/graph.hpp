@@ -14,12 +14,12 @@ struct Graph {
     queue<ll> q;
     q.em(s);
     while (q.size()) {
-      ll u = q.front(); q.pop();
-      for (const auto& [v, cost] : g[u]) {
+      ll v = q.front(); q.pop();
+      for (const auto &[u, cost] : g[v]) {
         assert(cost == 1);
-        if (chmin(dist[v], dist[u] + cost)) {
-          pre[v] = u;
-          q.em(v);
+        if (chmin(dist[u], dist[v] + cost)) {
+          pre[u] = v;
+          q.em(u);
         }
       }
     }
@@ -31,13 +31,13 @@ struct Graph {
     deque<ll> dq;
     dq.eb(s);
     while (dq.size()) {
-      ll u = dq.front(); dq.pf();
-      for (const auto& [v, cost] : g[u]) {
+      ll v = dq.front(); dq.pf();
+      for (const auto &[u, cost] : g[v]) {
         assert(cost == 0 || cost == 1);
-        if (chmin(dist[v], dist[u] + cost)) {
-          pre[v] = u;
-          if (cost == 0) dq.ef(v);
-          else dq.eb(v);
+        if (chmin(dist[u], dist[v] + cost)) {
+          pre[u] = v;
+          if (cost == 0) dq.ef(u);
+          else dq.eb(u);
         }
       }
     }
@@ -49,13 +49,13 @@ struct Graph {
     priority_queue<pair<ll, ll>, vector<pair<ll, ll>>, greater<>> pq;
     pq.em(0, s);
     while (pq.size()) {
-      auto [d, u] = pq.top(); pq.pop();
-      if (dist[u] < d) continue;
-      for (const auto& [v, cost] : g[u]) {
+      auto [d, v] = pq.top(); pq.pop();
+      if (dist[v] < d) continue;
+      for (const auto &[u, cost] : g[v]) {
         assert(cost >= 0);
-        if (chmin(dist[v], d + cost)) {
-          pre[v] = u;
-          pq.em(dist[v], v);
+        if (chmin(dist[u], d + cost)) {
+          pre[u] = v;
+          pq.em(dist[u], u);
         }
       }
     }
@@ -66,26 +66,26 @@ struct Graph {
     dist[s] = 0;
     rep (n - 1) {
       bool update = false;
-      rep (u, n) {
-        if (dist[u] == inf) continue;
-        for (const auto& [v, cost] : g[u]) if (chmin(dist[v], dist[u] + cost)) {
-          pre[v] = u;
+      rep (v, n) {
+        if (dist[v] == inf) continue;
+        for (const auto &[u, cost] : g[v]) if (chmin(dist[u], dist[v] + cost)) {
+          pre[u] = v;
           update = true;
         }
       }
       if (!update) break;
     }
-    rep (n) rep (u, n) {
-      if (dist[u] == inf) continue;
-      for (const auto& [v, cost] : g[u])
-        if (dist[u] == -inf || dist[v] > dist[u] + cost) dist[v] = -inf;
+    rep (n) rep (v, n) {
+      if (dist[v] == inf) continue;
+      for (const auto &[u, cost] : g[v])
+        if (dist[v] == -inf || dist[u] > dist[v] + cost) dist[u] = -inf;
     }
     return dist;
   }
 
   vector<ll> topological_sort() const {
     vector<ll> indegree(n);
-    rep (u, n) for (const auto& [v, cost] : g[u]) indegree[v]++;
+    rep (v, n) for (const auto &[u, cost] : g[v]) indegree[u]++;
 
     queue<ll> q;
     // lexicographically smallest
@@ -94,10 +94,10 @@ struct Graph {
 
     vector<ll> order;
     while (q.size()) {
-      ll u = q.front(); q.pop();
-      order.eb(u);
-      for (const auto& [v, cost] : g[u]) {
-        if (--indegree[v] == 0) q.em(v);
+      ll v = q.front(); q.pop();
+      order.eb(v);
+      for (const auto &[u, cost] : g[v]) {
+        if (--indegree[u] == 0) q.em(u);
       }
     }
     if (ssize(order) != n) return {};

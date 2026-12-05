@@ -17,7 +17,7 @@ template<ll char_size = 26, char margin = 'a'> struct AhoCorasick {
     nodes.eb(AhoNode<char_size, margin>());
   }
 
-  ll add(const string& s) {
+  ll add(const string &s) {
     ll now = 0;
     for (char c : s) {
       ll k = c - margin;
@@ -45,23 +45,23 @@ template<ll char_size = 26, char margin = 'a'> struct AhoCorasick {
     bfs_order.clear();
     bfs_order.eb(0);
     while (q.size()) {
-      ll u = q.front(); q.pop();
-      bfs_order.eb(u);
+      ll v = q.front(); q.pop();
+      bfs_order.eb(v);
       rep (i, char_size) {
-        ll v = nodes[u].nxt[i];
-        if (v != -1) {
-          nodes[v].fail = nodes[nodes[u].fail].nxt[i];
-          nodes[v].exist += nodes[nodes[v].fail].exist;
-          q.em(v);
+        ll u = nodes[v].nxt[i];
+        if (u != -1) {
+          nodes[u].fail = nodes[nodes[v].fail].nxt[i];
+          nodes[u].exist += nodes[nodes[u].fail].exist;
+          q.em(u);
         } else {
-          nodes[u].nxt[i] = nodes[nodes[u].fail].nxt[i];
+          nodes[v].nxt[i] = nodes[nodes[v].fail].nxt[i];
         }
       }
     }
   }
 
   ll operator()(ll v, char c) const { return nodes[v].nxt[c - margin]; }
-  const AhoNode<char_size, margin>& operator[](ll v) const { return nodes[v]; }
+  const AhoNode<char_size, margin> &operator[](ll v) const { return nodes[v]; }
   ll size() const { return nodes.size(); }
 };
 /*
@@ -72,7 +72,7 @@ template<ll char_size = 26, char margin = 'a'> struct AhoCorasick {
     reserve_size : Expected number of nodes (optional)
 
     -- Add pattern string --
-    ll aho.add(const string& s)
+    ll aho.add(const string &s)
     Time Complexity: O(|s|)
     Returns the index of the added string (unique ID)
 

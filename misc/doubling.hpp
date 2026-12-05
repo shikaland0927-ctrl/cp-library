@@ -5,7 +5,7 @@ template<typename S, S (*op)(S, S), S (*e)()> struct Doubling {
   vector<vector<ll>> nxt;
   vector<vector<S>> dat;
 
-  Doubling(const vector<ll>& to, const vector<S>& cost, ll max_k)
+  Doubling(const vector<ll> &to, const vector<S> &cost, ll max_k)
       : n(to.size()), max_k(max_k) {
     assert(n > 0);
     assert(ssize(cost) == n);
@@ -43,8 +43,8 @@ template<typename S, S (*op)(S, S), S (*e)()> struct Doubling {
     op must be associative; commutativity is not required.
 
     -- Constructor --
-    Doubling<S, op, e> db(const vector<ll>& to,
-                          const vector<S>& cost,
+    Doubling<S, op, e> db(const vector<ll> &to,
+                          const vector<S> &cost,
                           ll max_k)
     to[j]   : State reached after one transition from state j
     cost[j] : Value obtained by the one transition j -> to[j]

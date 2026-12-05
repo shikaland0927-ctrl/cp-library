@@ -23,7 +23,7 @@ private:
     return u;
   }
   
-  ll build(const vector<S>& v, ll l, ll r) {
+  ll build(const vector<S> &v, ll l, ll r) {
     ll u = nodes.size();
     nodes.eb(-1, -1, e());
     if (r - l <= 1) {
@@ -70,7 +70,7 @@ private:
 public:
   PersistentSegtree() : n(0) {}
   explicit PersistentSegtree(ll n) : n(n) { roots.eb(build(0, n)); }
-  explicit PersistentSegtree(const vector<S>& v) : n(v.size()) { roots.eb(build(v, 0, n)); }
+  explicit PersistentSegtree(const vector<S> &v) : n(v.size()) { roots.eb(build(v, 0, n)); }
 
   ll set(ll version, ll p, S x) {
     assert(0 <= p && p < n);
@@ -103,7 +103,7 @@ public:
     -- Constructor --
     PersistentSegtree<S, op, e> seg()
     PersistentSegtree<S, op, e> seg(ll n)
-    PersistentSegtree<S, op, e> seg(const vector<S>& v)
+    PersistentSegtree<S, op, e> seg(const vector<S> &v)
     Time Complexity: O(n)
     Constructs the initial state (Version 0).
 

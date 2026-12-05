@@ -6,14 +6,14 @@ template<typename T = ll, typename V = ll> struct IntervalMap {
     mutable T r;
     mutable V val;
     Node(T l, T r, V val) : l(l), r(r), val(val) {}
-    bool operator<(const Node& node) const { return l < node.l; }
+    bool operator<(const Node &node) const { return l < node.l; }
   };
 
   const V null;
   set<Node> st;
 
   IntervalMap(V null = -1) : null(null) {}
-  IntervalMap(const vector<V>& v, V null = -1) : null(null) {
+  IntervalMap(const vector<V> &v, V null = -1) : null(null) {
     for (ll l = 0, r = 0; l < ssize(v); l = r) {
       while (r < ssize(v) && v[r] == v[l]) r++;
       if (v[l] != null) st.emplace_hint(st.end(), l, r, v[l]);
@@ -77,7 +77,7 @@ template<typename T = ll, typename V = ll> struct IntervalMap {
     (1) IntervalMap<T = ll, V = ll> imp(V null = -1)
     Generates an empty map. Uncovered points have the value null.
 
-    (2) IntervalMap<T = ll, V = ll> imp(const vector<V>& v, V null = -1)
+    (2) IntervalMap<T = ll, V = ll> imp(const vector<V> &v, V null = -1)
     Generates a map whose value at i is v[i] (points with v[i] == null are uncovered).
     Time Complexity: O(|v|)
 

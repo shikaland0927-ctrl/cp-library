@@ -13,7 +13,7 @@ template<ll char_size = 26, char margin = 'a'> struct Trie {
     nodes.eb(TrieNode<char_size, margin>());
   }
 
-  void add(const string& s) {
+  void add(const string &s) {
     ll now = 0;
     nodes[0].pass++;
     for (char c : s) {
@@ -28,7 +28,7 @@ template<ll char_size = 26, char margin = 'a'> struct Trie {
     nodes[now].exist++;
   }
 
-  bool erase(const string& s) {
+  bool erase(const string &s) {
     if (!search(s)) return false;
     ll now = 0;
     nodes[0].pass--;
@@ -41,7 +41,7 @@ template<ll char_size = 26, char margin = 'a'> struct Trie {
     return true;
   }
 
-  ll search(const string& s) const {
+  ll search(const string &s) const {
     ll now = 0;
     for (char c : s) {
       ll k = c - margin;
@@ -51,7 +51,7 @@ template<ll char_size = 26, char margin = 'a'> struct Trie {
     return nodes[now].exist;
   }
 
-  ll count_prefix(const string& s) const {
+  ll count_prefix(const string &s) const {
     ll now = 0;
     for (char c : s) {
       ll k = c - margin;
@@ -69,19 +69,19 @@ template<ll char_size = 26, char margin = 'a'> struct Trie {
     reserve_size : Expected number of nodes (optional)
 
     -- Add String --
-    void trie.add(const string& s)
+    void trie.add(const string &s)
     Time Complexity: O(|s|)
 
     -- Erase String --
-    bool trie.erase(const string& s)
+    bool trie.erase(const string &s)
     Removes one occurrence; returns false if s is not stored.
     Time Complexity: O(|s|)
 
     -- Search (Exact Match) --
-    ll trie.search(const string& s)
+    ll trie.search(const string &s)
     Time Complexity: O(|s|)
 
     -- Search (Prefix Match) --
-    ll trie.count_prefix(const string& s)
+    ll trie.count_prefix(const string &s)
     Time Complexity: O(|s|)
 */

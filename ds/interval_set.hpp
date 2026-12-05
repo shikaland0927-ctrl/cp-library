@@ -5,7 +5,7 @@ template<typename T = ll> struct IntervalSet {
     T l;
     mutable T r;
     Node(T l, T r) : l(l), r(r) {}
-    bool operator<(const Node& node) const { return l < node.l; }
+    bool operator<(const Node &node) const { return l < node.l; }
   };
 
   set<Node> st;

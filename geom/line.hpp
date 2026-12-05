@@ -32,7 +32,7 @@ template<typename T = ld> struct Line {
 
   ld len() const { return dir().norm(); }
 
-  ll ccw(const Point<T>& p) const {
+  ll ccw(const Point<T> &p) const {
     Point<T> d1 = dir();
     Point<T> d2 = p - fm;
     T cr = d1 ^ d2;
@@ -44,7 +44,7 @@ template<typename T = ld> struct Line {
     return 0;
   }
 
-  bool touch(const Line& l) const { return ccw(l.fm) * ccw(l.to) <= 0 && l.ccw(fm) * l.ccw(to) <= 0; }
+  bool touch(const Line &l) const { return ccw(l.fm) * ccw(l.to) <= 0 && l.ccw(fm) * l.ccw(to) <= 0; }
 };
 /*
     -- Constructor --
@@ -63,7 +63,7 @@ template<typename T = ld> struct Line {
     Returns the length of the line segment fm-to.
 
     -- Counter-Clockwise (CCW) --
-    ll l.ccw(const Point<T>& p)
+    ll l.ccw(const Point<T> &p)
     Determines the relative position of point p with respect to the line segment fm-to.
     +1 : p is to the left of the direction fm-to (counter-clockwise)
     -1 : p is to the right of the direction fm-to (clockwise)
@@ -72,6 +72,6 @@ template<typename T = ld> struct Line {
     0  : p lies on the line segment fm-to (including endpoints)
 
     -- Line Segment Intersection --
-    bool l.touch(const Line<T>& other)
+    bool l.touch(const Line<T> &other)
     Determines whether two line segments intersect (returns true even for endpoint touches).
 */

@@ -5,7 +5,7 @@ struct RollingHash {
   vector<ll> hash, power;
   ll base;
 
-  RollingHash(const string& s, ll base = 0) : base(base) {
+  RollingHash(const string &s, ll base = 0) : base(base) {
     ll n = s.size();
     if (this->base == 0) {
       random_device rd;
@@ -35,11 +35,11 @@ struct RollingHash {
 };
 /*
     -- Constructor --
-    (1) RollingHash rh(const string& s)
+    (1) RollingHash rh(const string &s)
     Time Complexity: O(|s|)
     Automatically generates a base using random numbers and builds the hash for string s.
 
-    (2) RollingHash rh(const string& s, ll base)
+    (2) RollingHash rh(const string &s, ll base)
     Time Complexity: O(|s|)
     Constructs using a specified base.
     (* Note: When comparing hash values between multiple strings, a common base must be specified, e.g., rh2(t, rh1.base))
