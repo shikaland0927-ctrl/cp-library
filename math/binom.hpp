@@ -11,5 +11,5 @@ T binom(ll n, ll k) {
 }
 /*
     T binom<T>(ll n, ll k)
-    Time Complexity: O(min(k, n - k)) (To be used when n is huge and a table cannot be built, but k is small)
+    Time Complexity: O(min(k, n - k) log mod) (To be used when n is huge and a table cannot be built, but k is small)
 */

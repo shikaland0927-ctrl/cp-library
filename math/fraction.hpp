@@ -44,11 +44,7 @@ struct Frac {
   bool operator==(const Frac &f) const = default;
 
   // friend ostream &operator<<(ostream &os, const Frac &f) {
-  //   if (f.den == 0) {
-  //     if (f.num > 0) return os << "INF";
-  //     if (f.num < 0) return os << "-INF";
-  //     return os << "NaN";
-  //   }
+  //   if (f.den == 0) return os << "INF";
   //   return os << f.num << "/" << f.den;
   // }
 };
@@ -62,9 +58,9 @@ struct Frac {
 
     -- Arithmetic Operations --
     +, -, *, /, +=, -=, *=, /=
-    Time Complexity: O(log(min(num, den))) 
+    Time Complexity: O(log(min(num, den)))
 
     -- Comparison Operations --
-    <=>, == 
+    <=>, ==
     Time Complexity: O(1)
 */

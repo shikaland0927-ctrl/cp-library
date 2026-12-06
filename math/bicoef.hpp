@@ -29,7 +29,7 @@ struct BiCoef {
 /*
     -- Constructor --
     BiCoef bc(ll n)
-    Time Complexity: O(n log mod) (To be used when n is small enough to build a table, suitable for queries)
+    Time Complexity: O(n + log mod) (To be used when n is small enough to build a table, suitable for queries)
 
     -- Factorials and their inverses --
     vector<mint> fac

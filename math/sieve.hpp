@@ -5,12 +5,11 @@ struct Sieve {
   vector<ll> spf;
   vector<ll> primes;
   Sieve(ll n = 1) : n(n), spf(n + 1, 0) {
-    spf[0] = spf[1] = -1;
     rep (i, 2, n + 1) {
       if (spf[i]) continue;
       spf[i] = i;
       primes.eb(i);
-      rep (j, i * i, n + 1, i) if(!spf[j]) spf[j] = i;
+      rep (j, i * i, n + 1, i) if (!spf[j]) spf[j] = i;
     }
   }
 
@@ -34,6 +33,7 @@ struct Sieve {
       }
       return res;
     } else {
+      assert(x < (n + 1) * (n + 1));
       for (ll p : primes) {
         if (p * p > x) break;
         ll exp = 0;
@@ -50,7 +50,6 @@ struct Sieve {
 
   ll count_divisors(ll x) const {
     if (x <= 0) return 0;
-    if (x == 1) return 1;
     ll res = 1;
     for (auto [p, exp] : prime_factors(x)) res *= exp + 1;
     return res;
@@ -58,7 +57,6 @@ struct Sieve {
 
   ll sum_divisors(ll x) const {
     if (x <= 0) return 0;
-    if (x == 1) return 1;
     ll res = 1;
     for (auto [p, exp] : prime_factors(x)) {
       ll sum = 0;
@@ -74,7 +72,6 @@ struct Sieve {
 
   vector<ll> divisors(ll x) const {
     if (x <= 0) return {};
-    if (x == 1) return {1};
     auto factors = prime_factors(x);
     vector<ll> res;
     auto dfs = [&](auto dfs, ll idx, ll val) -> void {
@@ -96,7 +93,6 @@ struct Sieve {
 
   ll totient(ll x) const {
     if (x <= 0) return 0;
-    if (x == 1) return 1;
     ll res = x;
     for (auto [p, exp] : prime_factors(x)) res = res / p * (p - 1);
     return res;
@@ -111,12 +107,13 @@ struct Sieve {
     -- Primality Test --
     bool sieve.is_prime(ll x)
     Time Complexity: O(1)
-    Determines whether x is a prime number (assert(x <= n)).
+    Determines whether x is a prime number (returns false if x is not in [2, n]).
 
     -- Prime Factorization --
     vector<pair<ll, ll>> sieve.prime_factors(ll x)
     Time Complexity: O(log x) when x <= n / O(√x / log √x) when x > n
     Returns an array of pairs (p, exp) representing the prime factor p and its exponent exp of x.
+    When x > n, trial division by primes needs n >= floor(√x) (assert(x < (n + 1)^2)).
 
     -- Divisor-related Operations --
     ll sieve.count_divisors(ll x)
