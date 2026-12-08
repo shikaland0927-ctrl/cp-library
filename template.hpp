@@ -10,6 +10,7 @@ using namespace atcoder;
 using ll = long long;
 using ull = unsigned long long;
 using ld = long double;
+using pll = pair<ll, ll>;
 template<typename... T> using umap = unordered_map<T...>;
 template<typename... T> using uset = unordered_set<T...>;
 const ll inf = 4e18;
