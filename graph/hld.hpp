@@ -50,6 +50,22 @@ struct HLD {
 
   ll dist(ll u, ll v) const { return depth[u] + depth[v] - depth[lca(u, v)] * 2; }
 
+  ll la(ll v, ll k) const {
+    if (k < 0 || k > depth[v]) return -1;
+    while (depth[v] - depth[head[v]] < k) {
+      k -= depth[v] - depth[head[v]] + 1;
+      v = par[head[v]];
+    }
+    return tour[id[v] - k];
+  }
+
+  ll jump(ll u, ll v, ll k) const {
+    ll l = lca(u, v);
+    ll du = depth[u] - depth[l], dv = depth[v] - depth[l];
+    if (k < 0 || k > du + dv) return -1;
+    return k <= du ? la(u, k) : la(v, du + dv - k);
+  }
+
   ll edge_id(ll u, ll v) const { return max(id[u], id[v]); }
 
   vector<pll> path(ll u, ll v, bool vertex = false) const {
@@ -82,6 +98,13 @@ struct HLD {
     -- LCA / Distance --
     ll tree.lca(ll u, ll v)
     ll tree.dist(ll u, ll v)
+    Time Complexity: O(log N)
+
+    -- Ancestor / Jump --
+    ll tree.la(ll v, ll k)
+    Returns the k-th ancestor of v (k = 0 is v itself), or -1 if k > depth[v].
+    ll tree.jump(ll u, ll v, ll k)
+    Returns the vertex k steps from u toward v (k = 0 is u), or -1 if k > dist(u, v).
     Time Complexity: O(log N)
 
     -- Edge Position --
