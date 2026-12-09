@@ -2,7 +2,7 @@
 // snippet: graph
 struct Graph {
   ll n;
-  vector<vector<pair<ll, ll>>> g;
+  vector<vector<pll>> g;
   vector<ll> dist, pre;
 
   Graph(ll n) : n(n), g(n), dist(n, inf), pre(n, -1) {}
@@ -46,7 +46,7 @@ struct Graph {
 
   vector<ll> dijkstra(ll s = 0) {
     dist[s] = 0;
-    priority_queue<pair<ll, ll>, vector<pair<ll, ll>>, greater<>> pq;
+    priority_queue<pll, vector<pll>, greater<>> pq;
     pq.em(0, s);
     while (pq.size()) {
       auto [d, v] = pq.top(); pq.pop();

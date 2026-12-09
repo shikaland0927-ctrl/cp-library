@@ -18,8 +18,8 @@ struct Sieve {
     return spf[x] == x;
   }
 
-  vector<pair<ll, ll>> prime_factors(ll x) const {
-    vector<pair<ll, ll>> res;
+  vector<pll> prime_factors(ll x) const {
+    vector<pll> res;
     if (x <= 1) return res;
     else if (x <= n) {
       while (x != 1) {
@@ -110,7 +110,7 @@ struct Sieve {
     Determines whether x is a prime number (returns false if x is not in [2, n]).
 
     -- Prime Factorization --
-    vector<pair<ll, ll>> sieve.prime_factors(ll x)
+    vector<pll> sieve.prime_factors(ll x)
     Time Complexity: O(log x) when x <= n / O(√x / log √x) when x > n
     Returns an array of pairs (p, exp) representing the prime factor p and its exponent exp of x.
     When x > n, trial division by primes needs n >= floor(√x) (assert(x < (n + 1)^2)).

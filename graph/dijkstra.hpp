@@ -1,8 +1,8 @@
 #pragma once
 // snippet: dijkstra
-vector<ll> dijkstra(const vector<vector<pair<ll, ll>>> &g, ll s = 0) {
+vector<ll> dijkstra(const vector<vector<pll>> &g, ll s = 0) {
   vector<ll> dist(g.size(), inf);
-  priority_queue<pair<ll, ll>, vector<pair<ll, ll>>, greater<>> pq;
+  priority_queue<pll, vector<pll>, greater<>> pq;
   dist[s] = 0;
   pq.em(0, s);
   while (pq.size()) {

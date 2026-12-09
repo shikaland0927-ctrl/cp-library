@@ -1,7 +1,7 @@
 #pragma once
 // snippet: pf
-vector<pair<ll, ll>> prime_factors(ll n) {
-  vector<pair<ll, ll>> res;
+vector<pll> prime_factors(ll n) {
+  vector<pll> res;
   for (ll p = 2; p * p <= n; p++) {
     if (n % p != 0) continue;
     ll exp = 0;
