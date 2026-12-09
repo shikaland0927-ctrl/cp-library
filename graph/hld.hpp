@@ -52,7 +52,7 @@ struct HLD {
 
   ll edge_id(ll u, ll v) const { return max(id[u], id[v]); }
 
-  vector<pll> path(ll u, ll v, bool edge = false) const {
+  vector<pll> path(ll u, ll v, bool vertex = false) const {
     vector<pll> res;
     while (head[u] != head[v]) {
       if (id[u] > id[v]) swap(u, v);
@@ -60,11 +60,11 @@ struct HLD {
       v = par[head[v]];
     }
     if (id[u] > id[v]) swap(u, v);
-    res.eb(id[u] + edge, id[v] + 1);
+    res.eb(id[u] + !vertex, id[v] + 1);
     return res;
   }
 
-  pll subtree(ll v, bool edge = false) const { return {id[v] + edge, out[v]}; }
+  pll subtree(ll v, bool vertex = false) const { return {id[v] + !vertex, out[v]}; }
 };
 /*
     -- Constructor --
@@ -90,14 +90,14 @@ struct HLD {
     Position id[root] holds no edge.
 
     -- Path --
-    vector<pll> tree.path(ll u, ll v, bool edge = false)
+    vector<pll> tree.path(ll u, ll v, bool vertex = false)
     Time Complexity: O(log N) intervals
     Returns half-open intervals [l, r) of positions that cover the path u-v.
-    edge = false: vertices on the path. edge = true: edges on the path (excludes the LCA's position).
+    vertex = false: edges on the path (excludes the LCA's position). vertex = true: vertices on the path.
     The order of intervals is not along the path, so use it only for commutative operations.
 
     -- Subtree --
-    pll tree.subtree(ll v, bool edge = false)
+    pll tree.subtree(ll v, bool vertex = false)
     Returns [l, r) of positions in the subtree of v.
-    edge = true excludes v itself (the edge to its parent).
+    vertex = false excludes v itself (the edge to its parent).
 */
