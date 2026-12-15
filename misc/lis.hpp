@@ -1,28 +1,12 @@
 #pragma once
 // snippet: lis
 template<typename T = ll> struct LIS {
-  ll n;
   vector<T> v;
-  mutable vector<T> dp;
-  mutable vector<ll> id, pre;
-  bool strictly;
-  mutable bool built = false;
+  vector<ll> id, pre, len;
 
-  LIS(ll n, bool strictly = true) : n(n), v(n), strictly(strictly) {}
-  LIS(const vector<T> &v, bool strictly = true) : n(v.size()), v(v), strictly(strictly) {}
-
-  T &operator[](ll i) {
-    built = false;
-    return v[i];
-  }
-  
-  const T &operator[](ll i) const { return v[i]; }
-
-  void build() const {
-    if (built) return;
-    dp.clear(); id.clear();
-    pre.assign(n, -1);
-    rep (i, n) {
+  LIS(const vector<T> &v, bool strictly = true) : v(v), pre(v.size(), -1), len(v.size()) {
+    vector<T> dp;
+    rep (i, ssize(v)) {
       auto it = (strictly ? lb(all(dp), v[i]) : ub(all(dp), v[i]));
       ll pos = it - dp.begin();
       if (it == dp.end()) {
@@ -33,49 +17,36 @@ template<typename T = ll> struct LIS {
         id[pos] = i;
       }
       if (pos > 0) pre[i] = id[pos - 1];
+      len[i] = pos + 1;
     }
-    built = true;
   }
 
-  ll size() const {
-    build();
-    return dp.size();
-  }
+  ll size() const { return id.size(); }
 
-  vector<T> get_val() const {
-    build();
-    if (dp.empty()) return {};
-    vector<T> res;
-    ll now = id.back();
-    while (now != -1) {
-      res.eb(v[now]);
-      now = pre[now];
-    }
+  vector<ll> get_id() const {
+    vector<ll> res;
+    for (ll now = id.empty() ? -1 : id.back(); now != -1; now = pre[now]) res.eb(now);
     reverse(all(res));
     return res;
   }
 
-  vector<ll> get_id() const {
-    build();
-    if (dp.empty()) return {};
-    vector<ll> res;
-    ll now = id.back();
-    while (now != -1) {
-      res.eb(now);
-      now = pre[now];
-    }
-    reverse(all(res));
+  vector<T> get_val() const {
+    vector<T> res;
+    for (ll i : get_id()) res.eb(v[i]);
     return res;
   }
 };
 /*
     -- Constructor --
-    LIS<T = ll> lis(ll n, bool strictly = true)
     LIS<T = ll> lis(const vector<T> &v, bool strictly = true)
-    
+    Time Complexity: O(N log N)
+
     v: Target array
-    n: Size of the target array (elements can be modified via lis[i] = x)
     strictly: true -> Strictly increasing, false -> Non-decreasing
+
+    -- Members --
+    vector<ll> lis.len
+    len[i]: Length of the longest increasing subsequence ending at v[i]
 
     -- Getter Methods --
     ll lis.size()
