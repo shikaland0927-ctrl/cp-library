@@ -1,7 +1,26 @@
 #pragma once
-#include "math/floor_kth_root.hpp"
 // snippet: ceil_kth_root
 ull ceil_kth_root(ull n, ull k) {
-  if (n == 0) return 0;
-  return floor_kth_root(n - 1, k) + 1;
+  if (n <= 1 || k == 1) return n;
+  if (k >= 64) return 2;
+  static constexpr auto lim = []() {
+    array<ull, 64> res{};
+    rep (e, 2, 64) {
+      ull ac = 1, wa = 1ULL << 32;
+      while (wa - ac > 1) {
+        ull wj = (ac + wa) / 2, x = ~0ULL;
+        rep (i, e) x /= wj;
+        (x >= 1 ? ac : wa) = wj;
+      }
+      res[e] = wa;
+    }
+    return res;
+  }();
+  ull ac = min(n, lim[k]), wa = 1;
+  while (ac - wa > 1) {
+    ull wj = (ac + wa) / 2, pw = 1;
+    rep (i, k) pw *= wj;
+    (pw >= n ? ac : wa) = wj;
+  }
+  return ac;
 }
