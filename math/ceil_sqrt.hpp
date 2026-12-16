@@ -1,7 +1,9 @@
 #pragma once
-#include "math/floor_sqrt.hpp"
 // snippet: ceil_sqrt
 ll ceil_sqrt(ll x) {
-  if (x == 0) return 0;
-  return floor_sqrt(x - 1) + 1;
+  assert(x >= 0);
+  ll res = sqrtl(x);
+  while ((__int128_t)res * res < x) res++;
+  while (res > 0 && (__int128_t)(res - 1) * (res - 1) >= x) res--;
+  return res;
 }
