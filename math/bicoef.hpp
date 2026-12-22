@@ -1,5 +1,5 @@
 #pragma once
-// snippet: bc
+// snippet: bicoef
 using mint = modint998244353; // @nopaste (for checking this file alone; define mint yourself)
 struct BiCoef {
   vector<mint> fac, finv;

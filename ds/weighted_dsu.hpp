@@ -1,5 +1,5 @@
 #pragma once
-// snippet: wdsu
+// snippet: weighted_dsu
 template<typename T = ll> struct WeightedDSU {
   vector<ll> parent_or_size;
   vector<T> diff_weight;

@@ -1,5 +1,5 @@
 #pragma once
-// snippet: rh
+// snippet: rolling_hash
 struct RollingHash {
   static const ll mod = (1LL << 61) - 1;
   vector<ll> hash, power;
