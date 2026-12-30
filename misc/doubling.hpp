@@ -35,38 +35,3 @@ template<typename S, S (*op)(S, S), S (*e)()> struct Doubling {
     return {j, res};
   }
 };
-/*
-    -- Template Parameters --
-    S                  : Type of the value accumulated along transitions
-    S op(S a, S b)     : Combines a value from an earlier block with the following block
-    S e()              : Returns the identity element of op
-    op must be associative; commutativity is not required.
-
-    -- Constructor --
-    Doubling<S, op, e> db(const vector<ll> &to,
-                          const vector<S> &cost,
-                          ll max_k)
-    to[j]   : State reached after one transition from state j
-    cost[j] : Value obtained by the one transition j -> to[j]
-    max_k   : Maximum number of transitions passed to jump
-    Requirements: to.size() == cost.size() > 0, 0 <= to[j] < n, max_k >= 0
-    Time Complexity: O(N log(max_k + 1))
-    Space Complexity: O(N log(max_k + 1))
-
-    -- Jump --
-    pair<ll, S> db.jump(ll j, ll k)
-    j : Starting state
-    k : Number of transitions (0 <= k <= max_k)
-    Returns the state after k transitions and the value accumulated during those transitions.
-    For k = 0, returns the starting state and e().
-    Time Complexity: O(log(max_k + 1))
-
-    -- Internal Tables --
-    nxt[i][j] : State reached after 2^i transitions from state j
-    dat[i][j] : Value accumulated during 2^i transitions from state j
-*/
-
-// @sample
-// using S = ll;
-// S op(S a, S b) { return a + b; }
-// S e() { return 0; }

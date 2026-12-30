@@ -25,9 +25,3 @@ ll discrete_log(ll a, ll b, ll m) {
   }
   return -1;
 }
-/*
-    ll discrete_log(ll a, ll b, ll m)
-    Time Complexity: O(√m)
-    Returns the minimum x >= 0 such that a^x = b (mod m), or -1 if none (0^0 = 1).
-    m need not be prime (m <= ~1e12).
-*/

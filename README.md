@@ -11,4 +11,3 @@ AtCoder の生成AI対策ルールでは、コンテスト前に生成AIを使�
 - `ds/` `graph/` `string/` `math/` `geom/` `misc/` — ライブラリ本体
 
 ライブラリのコードは `template.hpp` のマクロ（`ll`, `rep` など）と AtCoder Library を前提にしています。
-`// @sample` の下のコメントは、解答側で定義するもの（`S`・`op`・`e` など）の見本で、実際の提出には含めていません。

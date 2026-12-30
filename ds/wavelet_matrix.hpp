@@ -80,32 +80,3 @@ struct WaveletMatrix {
     return count_lower(l, r, upper) - count_lower(l, r, lower);
   }
 };
-/*
-    -- Constructor --
-    WaveletMatrix wm(vector<ll> v)
-    Time Complexity: O(N log(MAX_V))
-    Requires 0 <= v[i] (compress or shift negative values first).
-
-    -- K-th Elements --
-    ll wm.kth_smallest(ll l, ll r, ll k)
-    Time Complexity: O(log(MAX_V))
-    Returns the 0-indexed k-th smallest element in the range [l, r).
-
-    ll wm.kth_largest(ll l, ll r, ll k)
-    Time Complexity: O(log(MAX_V))
-    Returns the 0-indexed k-th largest element in the range [l, r).
-
-    -- Sums --
-    ll wm.sum_smallest(ll l, ll r, ll k)
-    Time Complexity: O(log(MAX_V))
-    Returns the sum of the k smallest elements in the range [l, r) (0 <= k <= r - l).
-
-    -- Frequencies --
-    ll wm.count_lower(ll l, ll r, ll x)
-    Time Complexity: O(log(MAX_V))
-    Returns the number of elements strictly less than `x` in the range [l, r).
-
-    ll wm.range_freq(ll l, ll r, ll lower, ll upper)
-    Time Complexity: O(log(MAX_V))
-    Returns the number of elements `e` such that lower <= e < upper in the range [l, r).
-*/

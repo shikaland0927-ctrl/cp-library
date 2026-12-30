@@ -68,31 +68,3 @@ template<typename T> struct Matrix {
     return res;
   }
 };
-/*
-    -- Constructor --
-    (1) Matrix<T> mat
-    Generates an empty matrix
-
-    (2) Matrix<T> mat(ll n)
-    Generates an n x n zero matrix
-
-    (3) Matrix<T> mat(ll n, ll m)
-    Generates an n x m zero matrix
-
-    (4) Matrix<T> mat = {{T a, T b}, {T c, T d}}
-    Generates a matrix from an initializer list
-
-    -- Identity Matrix --
-    Matrix<T> Matrix<T>::I(ll n)
-
-    -- Element Access --
-    T mat[ll i][ll j]
-
-    -- Arithmetic Operations --
-    Supports +, -, +=, -=, *, *=
-
-    -- Matrix Exponentiation --
-    Matrix<T> mat.pow(ll k)
-    Time Complexity: O(n^3 log k)
-    Calculates the k-th power of the matrix (assert(square matrix))
-*/

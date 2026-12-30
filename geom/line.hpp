@@ -46,32 +46,3 @@ template<typename T = ld> struct Line {
 
   bool touch(const Line &l) const { return ccw(l.fm) * ccw(l.to) <= 0 && l.ccw(fm) * l.ccw(to) <= 0; }
 };
-/*
-    -- Constructor --
-    Line<T = ld> l(Point<T> fm, Point<T> to)
-    Generates a line directed from point 'fm' to point 'to'.
-    Generates a member variable 'coef' storing coefficients (a, b, c) for ax + by + c = 0.
-
-    -- Basic Operations --
-    Point<T> l.dir()
-    Returns the direction vector (to - fm).
-
-    Point<ld> l.normalize()
-    Returns a direction vector of length 1 (assert(fm != to)).
-
-    ld l.len()
-    Returns the length of the line segment fm-to.
-
-    -- Counter-Clockwise (CCW) --
-    ll l.ccw(const Point<T> &p)
-    Determines the relative position of point p with respect to the line segment fm-to.
-    +1 : p is to the left of the direction fm-to (counter-clockwise)
-    -1 : p is to the right of the direction fm-to (clockwise)
-    +2 : p is on the line fm-to and behind fm
-    -2 : p is on the line fm-to and ahead of to
-    0  : p lies on the line segment fm-to (including endpoints)
-
-    -- Line Segment Intersection --
-    bool l.touch(const Line<T> &other)
-    Determines whether two line segments intersect (returns true even for endpoint touches).
-*/

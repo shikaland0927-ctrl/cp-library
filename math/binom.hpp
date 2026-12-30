@@ -7,7 +7,3 @@ template<typename T> T binom(ll n, ll k) {
   rep (i, k) res = res * (n - i) / (i + 1);
   return res;
 }
-/*
-    mint binom<mint>(ll n, ll k)
-    Time Complexity: O(min(k, n - k) log mod) (To be used when n is huge and a table cannot be built, but k is small)
-*/

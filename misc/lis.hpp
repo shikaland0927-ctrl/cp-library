@@ -36,27 +36,3 @@ template<typename T = ll> struct LIS {
     return res;
   }
 };
-/*
-    -- Constructor --
-    LIS<T = ll> lis(const vector<T> &v, bool strictly = true)
-    Time Complexity: O(N log N)
-
-    v: Target array
-    strictly: true -> Strictly increasing, false -> Non-decreasing
-
-    -- Members --
-    vector<ll> lis.len
-    len[i]: Length of the longest increasing subsequence ending at v[i]
-
-    -- Getter Methods --
-    ll lis.size()
-    Size of the LIS
-
-    vector<T> lis.get_val()
-    Time Complexity: O(lis.size())
-    Returns an array of the values that make up the LIS
-
-    vector<ll> lis.get_id()
-    Time Complexity: O(lis.size())
-    Returns an array of the indices in the original array v of the elements that make up the LIS
-*/

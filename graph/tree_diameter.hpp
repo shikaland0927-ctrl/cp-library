@@ -79,36 +79,3 @@ template<typename T = ll> struct TreeDiameter {
     return res;
   }
 };
-/*
-    -- Constructor --
-    TreeDiameter<T = ll> tree(ll n)
-
-    -- Add Edge --
-    void tree.add_edge(ll u, ll v, T cost = 1)
-    
-    -- Tree Endpoints, Diameter --
-    void tree.build()
-    Time Complexity: O(n)
-    Computes the following member variables
-     - Tree endpoints: ep1, ep2
-     - Tree diameter: dia
-
-    -- Get Diameter Path (Requires build) --
-    vector<ll> tree.get_path()
-    Time Complexity: Worst-case O(n)
-
-    -- Tree Center (Requires build) --
-    vector<ll> tree.get_center()
-    Time Complexity: Worst-case O(n)
-    Returns 1 element if the number of vertices in the diameter path is odd, and 2 elements if even.
-
-    -- Distance from Specified Vertex (Requires build) --
-    vector<T> tree.get_distance(ll s)
-    Time Complexity: O(n)
-    Returns an array of distances from vertex s to each vertex.
-
-    -- Farthest Vertex for Each Vertex (Requires build) --
-    vector<pair<T, ll>> tree.get_farthest()
-    Time Complexity: O(n)
-    For each vertex i, returns {distance to the farthest vertex, farthest vertex}.
-*/

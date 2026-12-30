@@ -64,31 +64,3 @@ template<ll char_size = 26, char margin = 'a'> struct AhoCorasick {
   const AhoNode<char_size, margin> &operator[](ll v) const { return nodes[v]; }
   ll size() const { return nodes.size(); }
 };
-/*
-    -- Constructor --
-    AhoCorasick<ll char_size = 26, char margin = 'a'> aho(ll reserve_size = 0)
-    char_size    : Number of character types to handle
-    margin       : Base character (margin)
-    reserve_size : Expected number of nodes (optional)
-
-    -- Add pattern string --
-    ll aho.add(const string &s)
-    Time Complexity: O(|s|)
-    Returns the index of the added string (unique ID)
-
-    -- Build --
-    void aho.build()
-    Time Complexity: O(total number of nodes × char_size)
-
-    -- State transition --
-    ll aho(ll v, char c)
-    Returns the next state number after reading character c from the current state number v
-
-    -- Get node information --
-    ll aho[v].exist             : Total number of occurrences of patterns ending at state v
-    vector<ll> aho[v].exist_ids : List of unique IDs of patterns that terminate exactly at state v
-    vector<ll> aho.bfs_order    : List of node numbers in BFS traversal order from parent to child on the failure tree
-
-    -- Get total number of nodes --
-    ll aho.size()
-*/

@@ -13,9 +13,3 @@ vector<ll> manacher(const string &s) {
   }
   return R;
 }
-/*
-    vector<ll> manacher(const string &s)
-    Time Complexity: O(n)
-    R[i] : the largest r such that s[i - r + 1, i + r) is a palindrome (its length is 2 * R[i] - 1)
-    For even lengths too, put a separator between the characters (e.g. "abba" -> "a#b#b#a")
-*/

@@ -36,25 +36,3 @@ struct Mo {
     }
   }
 };
-/*
-    -- Constructor --
-    Mo mo(ll n)
-    n : Size of the array being processed
-
-    -- Add Query --
-    void mo.add_query(ll l, ll r)
-    Adds a query for the interval [l, r)
-
-    -- Build --
-    void mo.build()
-    Sorts and determines the processing order of queries
-    Time Complexity: O(Q log Q) (where Q is the number of queries)
-
-    -- Run --
-    void mo.run(Add add, Del del, Rem rem)
-    Executes the algorithm by passing lambda expressions or functions
-    add(ll id...)   : Process to add element 'id' to the current state
-    del(ll id...)   : Process to remove element 'id' from the current state
-    rem(ll q_id...) : Process to record the answer for the query added at index 'q_id'
-    Time Complexity: O(N √Q)
-*/

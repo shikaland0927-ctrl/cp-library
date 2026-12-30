@@ -61,27 +61,3 @@ template<ll char_size = 26, char margin = 'a'> struct Trie {
     return nodes[now].pass;
   }
 };
-/*
-    -- Constructor --
-    Trie<ll char_size = 26, char margin = 'a'> trie(ll reserve_size = 0)
-    char_size    : Number of character types to handle
-    margin       : Base character
-    reserve_size : Expected number of nodes (optional)
-
-    -- Add String --
-    void trie.add(const string &s)
-    Time Complexity: O(|s|)
-
-    -- Erase String --
-    bool trie.erase(const string &s)
-    Removes one occurrence; returns false if s is not stored.
-    Time Complexity: O(|s|)
-
-    -- Search (Exact Match) --
-    ll trie.search(const string &s)
-    Time Complexity: O(|s|)
-
-    -- Search (Prefix Match) --
-    ll trie.count_prefix(const string &s)
-    Time Complexity: O(|s|)
-*/

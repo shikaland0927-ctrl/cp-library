@@ -78,39 +78,3 @@ template<typename S, S (*op)(S, S), S (*e)()> struct LCA {
     return vertex ? op(res, dat[0][l]) : res;
   }
 };
-/*
-    -- Constructor --
-    LCA<S, op, e> tree(ll n)
-    LCA<S, op, e> tree(const vector<S> &val)
-    Time Complexity: O(N log N)
-    tree(n): values are on the edges (the cost of edge (v, parent) is stored at v).
-    tree(val): values are on the vertices (val[v]). The cost in add_edge is ignored.
-
-    -- Adding Edges --
-    void tree.add_edge(ll u, ll v, S cost = 1)
-
-    -- Build --
-    void tree.build(ll root = 0)
-    Time Complexity: O(N log N)
-    Constructs the doubling table and monoid products.
-
-    -- Get LCA --
-    ll tree.lca(ll u, ll v)
-    Time Complexity: O(log N)
-
-    -- Get Monoid Product --
-    S tree.prod_up(ll v, ll k)
-    Time Complexity: O(log N)
-    Returns the monoid product of the path tracing up to the parent k times from vertex v.
-    With tree(val): the k vertices from v (the k-th ancestor is not included).
-
-    S tree.prod(ll u, ll v)
-    Time Complexity: O(log N)
-    Returns the monoid product of the path between vertices u and v (restricted to commutative monoids).
-    With tree(n): the edges on the path. With tree(val): the vertices on the path (including the LCA).
-*/
-
-// @sample
-// using S = ll;
-// S op(S a, S b) { return a + b; }
-// S e() { return 0; }

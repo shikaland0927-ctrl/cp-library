@@ -48,19 +48,3 @@ struct Frac {
   //   return os << f.num << "/" << f.den;
   // }
 };
-/*
-    -- Constructor --
-    Frac frac(ll n, ll d)
-    Time Complexity: O(log(min(n, d))) (Reduction via GCD)
-    Generates n / d.
-    Without arguments: 0/1. With 1 argument: n/1.
-    If d = 0, num = 1 (equivalent to INF).
-
-    -- Arithmetic Operations --
-    +, -, *, /, +=, -=, *=, /=
-    Time Complexity: O(log(min(num, den)))
-
-    -- Comparison Operations --
-    <=>, ==
-    Time Complexity: O(1)
-*/

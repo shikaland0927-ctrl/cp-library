@@ -95,36 +95,3 @@ private:
     return res;
   }
 };
-/*
-    -- Template parameters --
-    E                          : Type of the data associated with the subtree + edge
-    V                          : Type of the data associated with the subtree
-    E merge(E a, E b)          : Merges two edge data values, a and b
-    E e()                      : Returns the identity element of merge
-    E put_edge(V v, ll e_id)   : Converts vertex data v into edge data for edge e_id
-    V put_vertex(E x, ll v_id) : Converts aggregated edge data x into vertex data for vertex v_id
-
-    -- Constructor --
-    Rerooting<E, V, merge, e, put_edge, put_vertex> tree(ll n)
-
-    -- Add an edge --
-    void tree.add_edge(ll u, ll v, ll id = -1, ll rev_id = -1)
-    id: directed edge ID for u -> v; rev_id: directed edge ID for v -> u
-
-    -- Build --
-    void tree.build(ll root = 0)
-    Time Complexity: O(N)
-
-    -- Run rerooting DP (requires build) --
-    vector<V> tree.reroot()
-    Time Complexity: O(N)
-    Returns the rerooting DP result for every vertex used as the root
-*/
-
-// @sample
-// using E = ll;
-// using V = ll;
-// E merge(E a, E b) { return a + b; }
-// E e() { return 0; }
-// E put_edge(V v, ll e_id) { return v; }
-// V put_vertex(E x, ll v_id) { return x; }

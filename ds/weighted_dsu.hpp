@@ -40,30 +40,3 @@ template<typename T = ll> struct WeightedDSU {
 
   ll size(ll v) { return -parent_or_size[leader(v)]; }
 };
-/*
-    -- Constructor --
-    WeightedDSU<T = ll> uf(ll n)
-
-    -- Leader (Root) --
-    ll uf.leader(ll v)
-
-    -- Group Check --
-    bool uf.same(ll u, ll v)
-    Time Complexity: Amortized O(α(n))
-
-    -- Weighted Merge --
-    bool uf.merge(ll u, ll v, T w)
-    Time Complexity: Amortized O(α(n))
-    Merges the groups of u and v such that weight(u) + w = weight(v).
-    Returns false if they already belong to the same group, and true if newly merged.
-
-    -- Get Weight Difference --
-    T uf.diff(ll u, ll v)
-    Time Complexity: Amortized O(α(n))
-    Returns the weight from u to v (weight(v) - weight(u)) (assert(same(u, v))).
-
-    -- Size of Connected Component --
-    ll uf.size(ll v)
-    Time Complexity: Amortized O(α(n))
-    Returns the number of elements in the group to which v belongs.
-*/

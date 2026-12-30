@@ -13,7 +13,3 @@ template<typename T> bool arg_cmp(const Point<T> &a, const Point<T> &b) {
   if (c != 0) return c > 0;
   return a.norm2() < b.norm2();
 }
-/*
-    Uses the Point struct
-    sort(all(P), arg_cmp<T>); (Origin -> Argument/Angle -> Distance)
-*/

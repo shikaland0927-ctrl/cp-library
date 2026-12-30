@@ -112,8 +112,3 @@ struct Graph {
     return path;
   }
 };
-/*
-    -- Add Edge --
-    void graph.add_edge(ll u, ll v, ll cost = 1)
-    Adds a directed edge u -> v.
-*/

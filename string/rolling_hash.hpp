@@ -33,19 +33,3 @@ struct RollingHash {
 
   ll get(ll l, ll r) { return add(hash[r], mod - mul(hash[l], power[r - l])); }
 };
-/*
-    -- Constructor --
-    (1) RollingHash rh(const string &s)
-    Time Complexity: O(|s|)
-    Automatically generates a base using random numbers and builds the hash for string s.
-
-    (2) RollingHash rh(const string &s, ll base)
-    Time Complexity: O(|s|)
-    Constructs using a specified base.
-    (* Note: When comparing hash values between multiple strings, a common base must be specified, e.g., rh2(t, rh1.base))
-
-    -- Get Hash Value --
-    ll rh.get(ll l, ll r)
-    Time Complexity: O(1)
-    Returns the hash value of the substring s[l:r] corresponding to the 0-indexed half-open interval [l, r).
-*/
