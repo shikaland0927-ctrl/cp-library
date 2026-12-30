@@ -29,9 +29,9 @@ struct Mo {
     ll l = 0, r = 0;
     for (ll i : ord) {
       while (l > L[i]) add(--l);
+      while (r < R[i]) add(r++);
       while (l < L[i]) del(l++);
       while (r > R[i]) del(--r);
-      while (r < R[i]) add(r++);
       rem(i);
     }
   }
