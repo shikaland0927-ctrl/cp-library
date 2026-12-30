@@ -10,7 +10,7 @@ template<typename S, S (*op)(S, S), S (*e)()> struct LCA {
 
   LCA(ll n) : n(n), g(n), depth(n) {
     log_size = 1;
-    while ((1LL << log_size) < n) log_size++;
+    while ((1LL << log_size) <= n) log_size++;
     parent.assign(log_size, vector<ll>(n, -1));
     dat.assign(log_size, vector<S>(n, e()));
   }
