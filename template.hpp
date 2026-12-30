@@ -57,7 +57,7 @@ const ld pi = acos(-1.0L);
 #define INPUT_DETAIL_INPUT_1(type, dims, ...) nested_vector_t<type, tuple_size_v<decltype(INPUT_DETAIL_DIMS(dims))>> __VA_ARGS__; input_vec(INPUT_DETAIL_DIMS(dims), __VA_ARGS__)
 #define INPUT(type, first, ...) INPUT_DETAIL_CAT(INPUT_DETAIL_INPUT_, INPUT_DETAIL_IS_PAREN(first))(type, first __VA_OPT__(,) __VA_ARGS__)
 #define INPUT_COL(type, n, ...) vector<type> __VA_ARGS__; input_col(n, __VA_ARGS__)
-#define DROP(...) do { PRINT(__VA_ARGS__); exit(0); } while (false)
+#define DROP(...) return drop_impl<string_view(__func__) == "main">(__VA_ARGS__)
 
 template<typename T> concept tuple_like = requires { tuple_size<remove_cvref_t<T>>::value; };
 template<tuple_like T> istream &operator>>(istream &is, T &value) { apply([&](auto &...x) { (is >> ... >> x); }, value); return is; }
@@ -108,3 +108,4 @@ template<typename... T> requires (sizeof...(T) > 0) void PRINT(const T &...value
   ((cout << (exchange(first, false) ? "" : " "), output_value(cout, value)), ...);
   cout << '\n';
 }
+template<bool in_main, typename... T> auto drop_impl(const T &...value) { PRINT(value...); if constexpr (in_main) return 0; }
