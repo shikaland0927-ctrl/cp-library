@@ -102,9 +102,10 @@ struct SemiringMatrix {
     Calculates the k-th power of the matrix (assert(square matrix))
 */
 
-using T = ll;
-T op_add(T a, T b) { return min(a, b); }
-T op_mul(T a, T b) { return a + b; }
-T e_add() { return inf; }
-T e_mul() { return 0; }
-using Matrix = SemiringMatrix<T, op_add, op_mul, e_add, e_mul>;
+// @sample
+// using T = ll;
+// T op_add(T a, T b) { return min(a, b); }
+// T op_mul(T a, T b) { return a + b; }
+// T e_add() { return inf; }
+// T e_mul() { return 0; }
+// using Matrix = SemiringMatrix<T, op_add, op_mul, e_add, e_mul>;

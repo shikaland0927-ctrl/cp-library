@@ -110,6 +110,7 @@ template<typename S, S (*op)(S, S), S (*e)()> struct LCA {
     With tree(n): the edges on the path. With tree(val): the vertices on the path (including the LCA).
 */
 
-using S = ll;
-S op(S a, S b) { return a + b; }
-S e() { return 0; }
+// @sample
+// using S = ll;
+// S op(S a, S b) { return a + b; }
+// S e() { return 0; }

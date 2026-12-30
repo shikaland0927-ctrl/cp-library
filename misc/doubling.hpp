@@ -66,6 +66,7 @@ template<typename S, S (*op)(S, S), S (*e)()> struct Doubling {
     dat[i][j] : Value accumulated during 2^i transitions from state j
 */
 
-using S = ll;
-S op(S a, S b) { return a + b; }
-S e() { return 0; }
+// @sample
+// using S = ll;
+// S op(S a, S b) { return a + b; }
+// S e() { return 0; }

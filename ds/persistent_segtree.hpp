@@ -134,6 +134,7 @@ public:
     Returns the total number of versions currently stored.
 */
 
-using S = ll;
-S op(S a, S b) { return a + b; }
-S e() { return 0; }
+// @sample
+// using S = ll;
+// S op(S a, S b) { return a + b; }
+// S e() { return 0; }

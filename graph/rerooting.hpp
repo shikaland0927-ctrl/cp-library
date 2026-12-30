@@ -121,9 +121,10 @@ private:
     Returns the rerooting DP result for every vertex used as the root
 */
 
-using E = ll;
-using V = ll;
-E merge(E a, E b) { return a + b; }
-E e() { return 0; }
-E put_edge(V v, ll e_id) { return v; }
-V put_vertex(E x, ll v_id) { return x; }
+// @sample
+// using E = ll;
+// using V = ll;
+// E merge(E a, E b) { return a + b; }
+// E e() { return 0; }
+// E put_edge(V v, ll e_id) { return v; }
+// V put_vertex(E x, ll v_id) { return x; }
