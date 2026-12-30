@@ -12,10 +12,7 @@ template<ll char_size = 26, char margin = 'a'> struct AhoCorasick {
   ll pattern_count;
   vector<ll> bfs_order;
 
-  AhoCorasick(ll reserve_size = 0) : pattern_count(0) {
-    if (reserve_size > 0) nodes.reserve(reserve_size + 1);
-    nodes.eb(AhoNode<char_size, margin>());
-  }
+  AhoCorasick() : nodes(1), pattern_count(0) {}
 
   ll add(const string &s) {
     ll now = 0;

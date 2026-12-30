@@ -8,10 +8,7 @@ template<ll char_size = 26, char margin = 'a'> struct TrieNode {
 
 template<ll char_size = 26, char margin = 'a'> struct Trie {
   vector<TrieNode<char_size, margin>> nodes;
-  Trie(ll reserve_size = 0) {
-    if (reserve_size > 0) nodes.reserve(reserve_size + 1);
-    nodes.eb(TrieNode<char_size, margin>());
-  }
+  Trie() : nodes(1) {}
 
   void add(const string &s) {
     ll now = 0;
