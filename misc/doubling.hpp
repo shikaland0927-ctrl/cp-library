@@ -1,6 +1,8 @@
 #pragma once
+#include "misc/sum_monoid.hpp"
 // snippet: doubling
-template<typename S, S (*op)(S, S), S (*e)()> struct Doubling {
+template<typename S = ll, S (*op)(S, S) = sum_op<S>, S (*e)() = sum_e<S>> struct Doubling {
+  static_assert(op == sum_op<S> || e != sum_e<S>, "pass e together with op");
   ll n, log_size, max_k;
   vector<vector<ll>> nxt;
   vector<vector<S>> dat;
