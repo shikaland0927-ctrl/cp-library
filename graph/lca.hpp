@@ -1,33 +1,36 @@
 #pragma once
+#include "graph/graph.hpp"
 // snippet: lca
 template<typename S, S (*op)(S, S), S (*e)()> struct LCA {
   ll n, log_size;
   bool vertex = false;
-  vector<vector<pair<ll, S>>> g;
   vector<vector<ll>> parent;
   vector<vector<S>> dat;
   vector<ll> depth;
 
-  LCA(ll n) : n(n), g(n), depth(n) {
-    log_size = 1;
-    while ((1LL << log_size) <= n) log_size++;
-    parent.assign(log_size, vector<ll>(n, -1));
-    dat.assign(log_size, vector<S>(n, e()));
+  template<typename T> LCA(const Graph<T> &g, ll root = 0) : LCA(g.n) {
+    dfs(g, root, -1);
+    rep (v, n) for (auto [u, cost] : g[v]) if (u != parent[0][v]) dat[0][u] = cost;
+    build();
   }
 
-  LCA(const vector<S> &val) : LCA(ll(val.size())) {
+  template<typename T> LCA(const Graph<T> &g, const vector<S> &val, ll root = 0) : LCA(g.n) {
     vertex = true;
     dat[0] = val;
+    dfs(g, root, -1);
+    build();
   }
 
-  void add_edge(ll u, ll v, S cost = 1) {
-    g[u].eb(v, cost);
-    g[v].eb(u, cost);
+  template<typename T> void dfs(const Graph<T> &g, ll v, ll p) {
+    parent[0][v] = p;
+    for (ll u : g[v]) if (u != p) {
+      depth[u] = depth[v] + 1;
+      dfs(g, u, v);
+    }
   }
 
-  void build(ll root = 0) {
-    if (!vertex) dat[0][root] = e();
-    dfs(root, -1, 0);
+  void build() {
+    assert(count(all(parent[0]), -1) == 1);
     rep (i, log_size - 1) rep (v, n) {
       if (parent[i][v] < 0) {
         parent[i + 1][v] = -1;
@@ -36,15 +39,6 @@ template<typename S, S (*op)(S, S), S (*e)()> struct LCA {
         parent[i + 1][v] = parent[i][parent[i][v]];
         dat[i + 1][v] = op(dat[i][v], dat[i][parent[i][v]]);
       }
-    }
-  }
-
-  void dfs(ll v, ll p, ll d) {
-    parent[0][v] = p;
-    depth[v] = d;
-    for (auto &[u, cost] : g[v]) if (u != p) {
-      if (!vertex) dat[0][u] = cost;
-      dfs(u, v, d + 1);
     }
   }
 
@@ -76,5 +70,13 @@ template<typename S, S (*op)(S, S), S (*e)()> struct LCA {
     ll l = lca(u, v);
     S res = op(prod_up(u, depth[u] - depth[l]), prod_up(v, depth[v] - depth[l]));
     return vertex ? op(res, dat[0][l]) : res;
+  }
+
+private:
+  LCA(ll n) : n(n), depth(n) {
+    log_size = 1;
+    while ((1LL << log_size) <= n) log_size++;
+    parent.assign(log_size, vector<ll>(n, -1));
+    dat.assign(log_size, vector<S>(n, e()));
   }
 };

@@ -1,97 +1,55 @@
 #pragma once
+#include "graph/graph.hpp"
 // snippet: rerooting
 template<typename E,
          typename V,
          E (*merge)(E, E),
          E (*e)(),
-         E (*put_edge)(V, ll),
-         V (*put_vertex)(E, ll)>
-struct Rerooting {
-  struct Edge {
-    ll to, id, rev_id;
-  };
-
-  ll n, root;
-  vector<vector<Edge>> g;
-  vector<Edge> es;
-  vector<ll> start, outs_pos;
-  vector<E> outs, reverse_edge;
-  vector<V> subdp, answers;
-
-  Rerooting(ll n) : n(n), g(n) {}
-
-  void add_edge(ll u, ll v, ll id = -1, ll rev_id = -1) {
-    g[u].eb(v, id, rev_id);
-    g[v].eb(u, rev_id, id);
-  }
-
-  void build(ll root = 0) {
-    this->root = root;
-    start.assign(n + 1, 0);
-    rep (v, n) start[v + 1] = g[v].size();
-    rep (v, n) start[v + 1] += start[v];
-    es.resize(n * 2 - 2);
-    vector<ll> pos = start;
-    rep (v, n) {
-      for (auto &edge : g[v]) {
-        es[pos[v]++] = edge;
+         auto put_edge,
+         V (*put_vertex)(E, ll),
+         typename T>
+vector<V> rerooting(const Graph<T> &g) {
+  ll n = g.n;
+  ll up = 0;
+  vector<ll> par(n, -1), order = {0};
+  rep (i, n) {
+    assert(i < ssize(order));
+    ll v = order[i];
+    for (ll u : g[v]) {
+      if (u == par[v]) {
+        up++;
+      } else {
+        par[u] = v;
+        order.eb(u);
       }
     }
-    subdp.resize(n);
-    subdp[0] = put_vertex(e(), 0);
-    outs.resize(n);
-    outs_pos.assign(n + 1, 0);
-    rep (v, n) outs_pos[v + 1] = start[v + 1] - start[v] - 1;
-    outs_pos[root + 1]++;
-    rep (v, n) outs_pos[v + 1] += outs_pos[v];
-    dfs(root, -1);
   }
+  assert(ssize(order) == n && up == n - 1);
 
-  void dfs(ll v, ll p) {
-    E val = e();
-    rep (i, start[v], start[v + 1]) {
-      if (es[i].to == p) {
-        swap(es[start[v + 1] - 1], es[i]);
-      }
-      if (es[i].to == p) continue;
-      dfs(es[i].to, v);
-      E nval = put_edge(subdp[es[i].to], es[i].id);
-      outs[outs_pos[v]++] = nval;
-      val = merge(val, nval);
+  vector<V> dp(n), rest(n);  // rest[v]: the value of par[v] without the subtree of v
+  vector<E> down(n, e());
+  rrep (i, n) {
+    ll v = order[i];
+    E x = e();
+    for (const auto &edge : g[v]) if (edge.to != par[v]) {
+      down[edge.to] = put_edge(dp[edge.to], edge);
+      x = merge(x, down[edge.to]);
     }
-    subdp[v] = put_vertex(val, v);
+    dp[v] = put_vertex(x, v);
   }
 
-  vector<V> reroot() {
-    reverse_edge.assign(n, e());
-    answers.resize(n);
-    reroot_rec(root);
-    return answers;
-  }
-
-  void reroot_rec(ll v) {
-    ll l = outs_start(v);
-    ll r = outs_start(v + 1);
-    ll sz = r - l;
-    vector<E> suf(sz + 1);
-    suf[sz] = e();
-    rrep (i, sz) {
-      suf[i] = merge(outs[l + i], suf[i + 1]);
-    }
-    answers[v] = put_vertex(merge(suf[0], reverse_edge[v]), v);
+  for (ll v : order) {
+    ll m = g[v].size();
+    vector<E> val, suf(m + 1, e());
+    for (const auto &edge : g[v]) val.eb(edge.to == par[v] ? put_edge(rest[v], edge) : down[edge.to]);
+    rrep (i, m) suf[i] = merge(val[i], suf[i + 1]);
+    dp[v] = put_vertex(suf[0], v);
     E pref = e();
-    rep (i, sz) {
-      V rdp = put_vertex(merge(merge(pref, suf[i + 1]), reverse_edge[v]), v);
-      reverse_edge[es[start[v] + i].to] = put_edge(rdp, es[start[v] + i].rev_id);
-      pref = merge(pref, outs[l + i]);
-      reroot_rec(es[start[v] + i].to);
+    rep (i, m) {
+      ll u = g[v][i];
+      if (u != par[v]) rest[u] = put_vertex(merge(pref, suf[i + 1]), v);
+      pref = merge(pref, val[i]);
     }
   }
-
-private:
-  ll outs_start(ll v) {
-    ll res = start[v] - v;
-    if (root < v) res++;
-    return res;
-  }
-};
+  return dp;
+}

@@ -1,43 +1,34 @@
 #pragma once
+#include "graph/graph.hpp"
 // snippet: hld
 struct HLD {
   ll n;
-  vector<vector<ll>> g;
-  vector<ll> par, sz, depth, head, id, out, tour;
+  vector<ll> par, sz, depth, heavy, head, id, out, tour;
 
-  HLD(ll n) : n(n), g(n), par(n, -1), sz(n, 1), depth(n), head(n), id(n), out(n), tour(n) {}
-
-  void add_edge(ll u, ll v) {
-    g[u].eb(v);
-    g[v].eb(u);
+  template<typename T> HLD(const Graph<T> &g, ll root = 0)
+      : n(g.n), par(n, -1), sz(n, 1), depth(n), heavy(n, -1), head(n), id(n), out(n) {
+    dfs_sz(g, root);
+    assert(sz[root] == n);
+    dfs_hld(g, root, root);
   }
 
-  void build(ll root = 0) {
-    dfs_sz(root, -1);
-    head[root] = root;
-    ll i = 0;
-    dfs_hld(root, -1, i);
-  }
-
-  void dfs_sz(ll v, ll p) {
-    for (ll &u : g[v]) if (u != p) {
+  template<typename T> void dfs_sz(const Graph<T> &g, ll v) {
+    for (ll u : g[v]) if (u != par[v]) {
       par[u] = v;
       depth[u] = depth[v] + 1;
-      dfs_sz(u, v);
+      dfs_sz(g, u);
       sz[v] += sz[u];
-      if (g[v][0] == p || sz[u] > sz[g[v][0]]) swap(u, g[v][0]);
+      if (heavy[v] == -1 || sz[u] > sz[heavy[v]]) heavy[v] = u;
     }
   }
 
-  void dfs_hld(ll v, ll p, ll &i) {
-    id[v] = i;
-    tour[i] = v;
-    i++;
-    for (ll u : g[v]) if (u != p) {
-      head[u] = (u == g[v][0] ? head[v] : u);
-      dfs_hld(u, v, i);
-    }
-    out[v] = i;
+  template<typename T> void dfs_hld(const Graph<T> &g, ll v, ll h) {
+    head[v] = h;
+    id[v] = tour.size();
+    tour.eb(v);
+    if (heavy[v] != -1) dfs_hld(g, heavy[v], h);
+    for (ll u : g[v]) if (u != par[v] && u != heavy[v]) dfs_hld(g, u, u);
+    out[v] = tour.size();
   }
 
   ll lca(ll u, ll v) const {
@@ -78,6 +69,23 @@ struct HLD {
     if (id[u] > id[v]) swap(u, v);
     res.eb(id[u] + !vertex, id[v] + 1);
     return res;
+  }
+
+  vector<tuple<ll, ll, bool>> ordered_path(ll u, ll v, bool vertex = false) const {
+    vector<tuple<ll, ll, bool>> up, down;
+    while (head[u] != head[v]) {
+      if (id[u] > id[v]) {
+        up.eb(id[head[u]], id[u] + 1, true);
+        u = par[head[u]];
+      } else {
+        down.eb(id[head[v]], id[v] + 1, false);
+        v = par[head[v]];
+      }
+    }
+    if (id[u] > id[v]) up.eb(id[v] + !vertex, id[u] + 1, true);
+    else down.eb(id[u] + !vertex, id[v] + 1, false);
+    up.insert(up.end(), down.rbegin(), down.rend());
+    return up;
   }
 
   pll subtree(ll v, bool vertex = false) const { return {id[v] + !vertex, out[v]}; }

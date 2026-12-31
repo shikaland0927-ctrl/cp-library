@@ -1,19 +1,13 @@
 #pragma once
+#include "graph/graph.hpp"
 // snippet: tree_diameter
 template<typename T = ll> struct TreeDiameter {
-  vector<vector<pair<ll, T>>> g;
+  Graph<T> g;
   ll n, ep1, ep2;
   T dia;
   vector<ll> parent;
 
-  TreeDiameter(ll n) : g(n), n(n), parent(n) {}
-
-  void add_edge(ll u, ll v, T cost = 1) {
-    g[u].eb(v, cost);
-    g[v].eb(u, cost);
-  }
-
-  void build() {
+  TreeDiameter(const Graph<T> &g) : g(g), n(g.n) {
     auto [_, u] = bfs(0);
     auto [d, v] = bfs(u);
     dia = d;
@@ -36,6 +30,7 @@ template<typename T = ll> struct TreeDiameter {
         q.em(u);
       }
     }
+    assert(count(all(parent), -1) == 1);
     return res;
   }
 
@@ -47,10 +42,15 @@ template<typename T = ll> struct TreeDiameter {
   }
 
   vector<ll> get_center() {
-    vector<ll> path = get_path();
-    ll m = path.size();
-    if (m & 1) return {path[m / 2]};
-    return {path[m / 2 - 1], path[m / 2]};
+    vector<T> dist = get_distance(ep1);
+    vector<ll> res;
+    T mn = dia;
+    for (ll v : get_path()) {
+      T d = max(dist[v], dia - dist[v]);
+      if (chmin(mn, d)) res.clear();
+      if (d == mn) res.eb(v);
+    }
+    return res;
   }
 
   vector<T> get_distance(ll s) {
