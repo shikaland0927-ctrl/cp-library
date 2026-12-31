@@ -26,6 +26,7 @@ struct Mo {
 
   template<typename Add, typename Del, typename Rem>
   void run(Add add, Del del, Rem rem) {
+    if (ord.size() != L.size()) build();
     ll l = 0, r = 0;
     for (ll i : ord) {
       while (l > L[i]) add(--l);

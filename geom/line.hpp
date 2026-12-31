@@ -1,9 +1,8 @@
 #pragma once
 #include "geom/point.hpp"
 // snippet: line
-const ld eps = 1e-9;
-
 template<typename T = ld> struct Line {
+  static constexpr ld eps = 1e-9;
   Point<T> fm, to;
   tuple<T, T, T> coef;
 

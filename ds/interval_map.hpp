@@ -40,6 +40,13 @@ template<typename T = ll, typename V = ll> struct IntervalMap {
     return r;
   }
 
+  template<typename F> void each(T l, T r, F f) const {
+    if (l >= r) return;
+    auto it = st.ub(Node(l, l, null));
+    if (it != st.begin() && l < prev(it)->r) it--;
+    for (; it != st.end() && it->l < r; it++) f(max(l, it->l), min(r, it->r), it->val);
+  }
+
   auto split(T x) {
     auto it = st.lb(Node(x, x, null));
     if (it == st.begin()) return it;

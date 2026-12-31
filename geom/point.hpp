@@ -7,11 +7,11 @@ template<typename T = ld> struct Point {
   Point(T x = 0, T y = 0, ll id = -1) : x(x), y(y), id(id) {}
 
   Point  operator+() const { return *this; }
-  Point  operator-() const { return Point(-x, -y); }
-  Point  operator+(const Point &p) const { return Point(x + p.x, y + p.y); }
-  Point  operator-(const Point &p) const { return Point(x - p.x, y - p.y); }
-  Point  operator*(T s) const { return Point(x * s, y * s); }
-  Point  operator/(T s) const { return Point(x / s, y / s); }
+  Point  operator-() const { return Point(-x, -y, id); }
+  Point  operator+(const Point &p) const { return Point(x + p.x, y + p.y, id); }
+  Point  operator-(const Point &p) const { return Point(x - p.x, y - p.y, id); }
+  Point  operator*(T s) const { return Point(x * s, y * s, id); }
+  Point  operator/(T s) const { return Point(x / s, y / s, id); }
   T      operator*(const Point &p) const { return x * p.x + y * p.y; }
   T      operator^(const Point &p) const { return x * p.y - y * p.x; }
   Point &operator+=(const Point &p) { x += p.x; y += p.y; return *this; }
@@ -41,7 +41,9 @@ template<typename T = ld> struct Point {
     return is;
   }
   friend ostream &operator<<(ostream &os, const Point &p) {
-    os << p.x << ' ' << p.y;
+    output_value(os, p.x);
+    os << ' ';
+    output_value(os, p.y);
     return os;
   }
 };
