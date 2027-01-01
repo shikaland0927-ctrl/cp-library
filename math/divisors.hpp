@@ -11,3 +11,13 @@ vector<ll> divisors(ll n) {
   sort(all(res));
   return res;
 }
+
+vector<ll> divisors(const vector<pll> &factors) {
+  vector<ll> res = {1};
+  for (auto [p, exp] : factors) {
+    ll m = res.size() * exp;
+    rep (i, m) res.eb(res[i] * p);
+  }
+  sort(all(res));
+  return res;
+}

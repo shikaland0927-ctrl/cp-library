@@ -2,9 +2,9 @@
 #include "math/matrix.hpp"
 // snippet: affine
 template<typename T = ll> struct Affine {
-  using M = Matrix<T>;
+  using M = Matrix<T, 3>;
 
-  static M I() { return M::I(3); }
+  static M I() { return M::I(); }
   static M shift(T p, T q) { return {{1, 0, p}, {0, 1, q}, {0, 0, 1}}; }
   static M scale(T p, T q) { return {{p, 0, 0}, {0, q, 0}, {0, 0, 1}}; }
 
