@@ -20,12 +20,12 @@ template<typename T = ll> struct WeightedDSU {
 
   bool same(ll u, ll v) { return leader(u) == leader(v); }
 
-  bool merge(ll u, ll v, T w) {
+  ll merge(ll u, ll v, T w) {
     w += weight(u);
     w -= weight(v);
     u = leader(u);
     v = leader(v);
-    if (u == v) return false;
+    if (u == v) return u;
     if (-parent_or_size[u] < -parent_or_size[v]) {
       swap(u, v);
       w = -w;
@@ -33,7 +33,7 @@ template<typename T = ll> struct WeightedDSU {
     parent_or_size[u] += parent_or_size[v];
     parent_or_size[v] = u;
     diff_weight[v] = w;
-    return true;
+    return u;
   }
 
   T diff(ll u, ll v) { return weight(v) - weight(u); }
