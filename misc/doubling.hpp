@@ -1,5 +1,5 @@
 #pragma once
-#include "misc/sum_monoid.hpp"
+#include "algebra/sum_monoid.hpp"
 // snippet: doubling
 template<typename S = ll, S (*op)(S, S) = sum_op<S>, S (*e)() = sum_e<S>> struct Doubling {
   static_assert(op == sum_op<S> || e != sum_e<S>, "pass e together with op");

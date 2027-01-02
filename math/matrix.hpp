@@ -1,13 +1,6 @@
 #pragma once
+#include "algebra/plus_times.hpp"
 // snippet: matrix
-template<typename U> struct PlusTimes {
-  using T = U;
-  static T add(T a, T b) { return a + b; }
-  static T mul(T a, T b) { return a * b; }
-  static T zero() { return 0; }
-  static T one() { return 1; }
-};
-
 template<typename R> concept semiring = requires { R::zero(); R::one(); };
 template<typename R> struct to_semiring { using type = PlusTimes<R>; };
 template<semiring R> struct to_semiring<R> { using type = R; };
