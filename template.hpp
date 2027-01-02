@@ -15,6 +15,7 @@ template<typename... T> using umap = unordered_map<T...>;
 template<typename... T> using uset = unordered_set<T...>;
 const ll inf = 4e18;
 const ld pi = acos(-1.0L);
+inline const bool fast_io = (ios::sync_with_stdio(false), cin.tie(nullptr), true);
 
 #define em emplace
 #define ef emplace_front
@@ -23,8 +24,6 @@ const ld pi = acos(-1.0L);
 #define pb pop_back
 #define lb lower_bound
 #define ub upper_bound
-#define np next_permutation
-#define acc accumulate
 #define all(v) v.begin(), v.end()
 #define rall(v) v.rbegin(), v.rend()
 #define fi first
@@ -50,9 +49,7 @@ const ld pi = acos(-1.0L);
 #define INPUT_DETAIL_IS_PAREN_PROBE(...) INPUT_DETAIL_PROBE(~)
 #define INPUT_DETAIL_IS_PAREN(x) INPUT_DETAIL_CHECK(INPUT_DETAIL_IS_PAREN_PROBE x)
 #define INPUT_DETAIL_UNPAREN(...) __VA_ARGS__
-#define INPUT_DETAIL_DIMS_0(x) tuple{x}
-#define INPUT_DETAIL_DIMS_1(x) tuple{INPUT_DETAIL_UNPAREN x}
-#define INPUT_DETAIL_DIMS(x) INPUT_DETAIL_CAT(INPUT_DETAIL_DIMS_, INPUT_DETAIL_IS_PAREN(x))(x)
+#define INPUT_DETAIL_DIMS(x) tuple{INPUT_DETAIL_UNPAREN x}
 #define INPUT_DETAIL_INPUT_0(type, first, ...) type first __VA_OPT__(,) __VA_ARGS__; input(first __VA_OPT__(,) __VA_ARGS__)
 #define INPUT_DETAIL_INPUT_1(type, dims, ...) nested_vector_t<type, tuple_size_v<decltype(INPUT_DETAIL_DIMS(dims))>> __VA_ARGS__; input_vec(INPUT_DETAIL_DIMS(dims), __VA_ARGS__)
 #define INPUT(type, first, ...) INPUT_DETAIL_CAT(INPUT_DETAIL_INPUT_, INPUT_DETAIL_IS_PAREN(first))(type, first __VA_OPT__(,) __VA_ARGS__)
@@ -60,6 +57,7 @@ const ld pi = acos(-1.0L);
 #define DROP(...) return drop_impl<string_view(__func__) == "main">(__VA_ARGS__)
 
 template<typename T> concept tuple_like = requires { tuple_size<remove_cvref_t<T>>::value; };
+template<typename T> requires atcoder::internal::is_modint<T>::value istream &operator>>(istream &is, T &value) { ll x; is >> x; value = x; return is; }
 template<tuple_like T> istream &operator>>(istream &is, T &value) { apply([&](auto &...x) { (is >> ... >> x); }, value); return is; }
 template<typename T> istream &operator>>(istream &is, vector<T> &v) { rep (i, v.size()) is >> v[i]; return is; }
 template<typename T, size_t N> struct nested_vector { using type = vector<typename nested_vector<T, N - 1>::type>; };
@@ -67,8 +65,8 @@ template<typename T> struct nested_vector<T, 0> { using type = T; };
 template<typename T, size_t N> using nested_vector_t = typename nested_vector<T, N>::type;
 template<typename T, typename... Args> bool chmin(T &a, const Args &...args) { bool res = false; ((a > args && (a = args, res = true)), ...); return res; }
 template<typename T, typename... Args> bool chmax(T &a, const Args &...args) { bool res = false; ((a < args && (a = args, res = true)), ...); return res; }
+template<ranges::input_range R> auto acc(const R &v) { using T = ranges::range_value_t<R>; return accumulate(all(v), conditional_t<(integral<T> && sizeof(T) < sizeof(ll)), ll, T>{}); }
 template<typename... T> void input(T &...a) { (cin >> ... >> a); }
-template<typename... T> void input_vec(ll n, T &...a) { ((a.resize(n), cin >> a), ...); }
 template<size_t I = 0, typename T, tuple_like Dims> void resize_nd(T &v, const Dims &dims) {
   v.resize(get<I>(dims));
   if constexpr (I + 1 < tuple_size_v<remove_cvref_t<Dims>>) for (auto &x : v) resize_nd<I + 1>(x, dims);
