@@ -1,14 +1,9 @@
 #pragma once
 #include "graph/graph.hpp"
 // snippet: rerooting
-template<typename E,
-         typename V,
-         E (*merge)(E, E),
-         E (*e)(),
-         auto put_edge,
-         V (*put_vertex)(E, ll),
-         typename T>
+template<typename M, typename V, auto put_edge, auto put_vertex, typename T>
 vector<V> rerooting(const Graph<T> &g) {
+  using E = decltype(M::e());
   ll n = g.n;
   ll up = 0;
   vector<ll> par(n, -1), order = {0};
@@ -27,28 +22,28 @@ vector<V> rerooting(const Graph<T> &g) {
   assert(ssize(order) == n && up == n - 1);
 
   vector<V> dp(n), rest(n);  // rest[v]: the value of par[v] without the subtree of v
-  vector<E> down(n, e());
+  vector<E> down(n, M::e());
   rrep (i, n) {
     ll v = order[i];
-    E x = e();
+    E x = M::e();
     for (const auto &edge : g[v]) if (edge.to != par[v]) {
       down[edge.to] = put_edge(dp[edge.to], edge);
-      x = merge(x, down[edge.to]);
+      x = M::op(x, down[edge.to]);
     }
     dp[v] = put_vertex(x, v);
   }
 
   for (ll v : order) {
     ll m = g[v].size();
-    vector<E> val, suf(m + 1, e());
+    vector<E> val, suf(m + 1, M::e());
     for (const auto &edge : g[v]) val.eb(edge.to == par[v] ? put_edge(rest[v], edge) : down[edge.to]);
-    rrep (i, m) suf[i] = merge(val[i], suf[i + 1]);
+    rrep (i, m) suf[i] = M::op(val[i], suf[i + 1]);
     dp[v] = put_vertex(suf[0], v);
-    E pref = e();
+    E pref = M::e();
     rep (i, m) {
       ll u = g[v][i];
-      if (u != par[v]) rest[u] = put_vertex(merge(pref, suf[i + 1]), v);
-      pref = merge(pref, val[i]);
+      if (u != par[v]) rest[u] = put_vertex(M::op(pref, suf[i + 1]), v);
+      pref = M::op(pref, val[i]);
     }
   }
   return dp;

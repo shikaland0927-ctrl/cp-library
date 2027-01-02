@@ -2,8 +2,8 @@
 #include "graph/graph.hpp"
 #include "algebra/sum_monoid.hpp"
 // snippet: lca
-template<typename S = ll, S (*op)(S, S) = sum_op<S>, S (*e)() = sum_e<S>> struct LCA {
-  static_assert(op == sum_op<S> || e != sum_e<S>, "pass e together with op");
+template<typename M = Sum<ll>> struct LCA {
+  using S = decltype(M::e());
   ll n, log_size;
   bool vertex = false;
   vector<vector<ll>> parent;
@@ -39,7 +39,7 @@ template<typename S = ll, S (*op)(S, S) = sum_op<S>, S (*e)() = sum_e<S>> struct
         dat[i + 1][v] = dat[i][v];
       } else {
         parent[i + 1][v] = parent[i][parent[i][v]];
-        dat[i + 1][v] = op(dat[i][v], dat[i][parent[i][v]]);
+        dat[i + 1][v] = M::op(dat[i][v], dat[i][parent[i][v]]);
       }
     }
   }
@@ -57,11 +57,11 @@ template<typename S = ll, S (*op)(S, S) = sum_op<S>, S (*e)() = sum_e<S>> struct
   }
 
   S prod_up(ll v, ll k) {
-    S res = e();
+    S res = M::e();
     rep (i, log_size) {
       if ((k >> i) & 1) {
         if (v < 0) break;
-        res = op(res, dat[i][v]);
+        res = M::op(res, dat[i][v]);
         v = parent[i][v];
       }
     }
@@ -70,8 +70,8 @@ template<typename S = ll, S (*op)(S, S) = sum_op<S>, S (*e)() = sum_e<S>> struct
 
   S prod(ll u, ll v) {
     ll l = lca(u, v);
-    S res = op(prod_up(u, depth[u] - depth[l]), prod_up(v, depth[v] - depth[l]));
-    return vertex ? op(res, dat[0][l]) : res;
+    S res = M::op(prod_up(u, depth[u] - depth[l]), prod_up(v, depth[v] - depth[l]));
+    return vertex ? M::op(res, dat[0][l]) : res;
   }
 
 private:
@@ -79,6 +79,6 @@ private:
     log_size = 1;
     while ((1LL << log_size) <= n) log_size++;
     parent.assign(log_size, vector<ll>(n, -1));
-    dat.assign(log_size, vector<S>(n, e()));
+    dat.assign(log_size, vector<S>(n, M::e()));
   }
 };

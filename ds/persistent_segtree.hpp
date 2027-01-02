@@ -1,6 +1,8 @@
 #pragma once
 // snippet: persistent_segtree
-template<typename S, S (*op)(S, S), S (*e)()> struct PersistentSegtree {
+template<typename M> struct PersistentSegtree {
+  using S = decltype(M::e());
+
 private:
   struct Node {
     ll lc, rc;
@@ -13,7 +15,7 @@ private:
 
   ll build(ll l, ll r) {
     ll u = nodes.size();
-    nodes.eb(-1, -1, e());
+    nodes.eb(-1, -1, M::e());
     if (r - l <= 1) return u;
     ll m = l + (r - l) / 2;
     ll lc = build(l, m);
@@ -25,7 +27,7 @@ private:
   
   ll build(const vector<S> &v, ll l, ll r) {
     ll u = nodes.size();
-    nodes.eb(-1, -1, e());
+    nodes.eb(-1, -1, M::e());
     if (r - l <= 1) {
       if (r > l) nodes[u].val = v[l]; 
       return u;
@@ -35,7 +37,7 @@ private:
     ll rc = build(v, m, r);
     nodes[u].lc = lc;
     nodes[u].rc = rc;
-    nodes[u].val = op(nodes[lc].val, nodes[rc].val);
+    nodes[u].val = M::op(nodes[lc].val, nodes[rc].val);
     return u;
   }
 
@@ -49,7 +51,7 @@ private:
     ll m = l + (r - l) / 2;
     if (p < m) nodes[v].lc = set_rec(nodes[u].lc, l, m, p, x);
     else nodes[v].rc = set_rec(nodes[u].rc, m, r, p, x);
-    nodes[v].val = op(nodes[nodes[v].lc].val, nodes[nodes[v].rc].val);
+    nodes[v].val = M::op(nodes[nodes[v].lc].val, nodes[nodes[v].rc].val);
     return v;
   }
 
@@ -61,10 +63,10 @@ private:
   }
 
   S prod_rec(ll u, ll l, ll r, ll ql, ll qr) const {
-    if (qr <= l || r <= ql) return e();
+    if (qr <= l || r <= ql) return M::e();
     if (ql <= l && r <= qr) return nodes[u].val;
     ll m = l + (r - l) / 2;
-    return op(prod_rec(nodes[u].lc, l, m, ql, qr), prod_rec(nodes[u].rc, m, r, ql, qr));
+    return M::op(prod_rec(nodes[u].lc, l, m, ql, qr), prod_rec(nodes[u].rc, m, r, ql, qr));
   }
 
 public:

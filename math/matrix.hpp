@@ -7,7 +7,7 @@ template<semiring R> struct to_semiring<R> { using type = R; };
 
 template<typename R, ll N = 0> struct Matrix {
   using U = typename to_semiring<R>::type;
-  using T = typename U::T;
+  using T = decltype(U::zero());
   ll h, w;
   conditional_t<N == 0, vector<T>, array<T, N * N>> A;
 
