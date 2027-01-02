@@ -19,12 +19,12 @@ template<typename T = ll> struct CoordCompress {
     built = true;
   }
 
-  ll operator()(T x) {
+  ll id(T x) {
     build();
     return lb(all(xs), x) - xs.begin();
   }
 
-  T operator[](ll i) {
+  T val(ll i) {
     build();
     return xs[i];
   }
